@@ -246,9 +246,14 @@ const CHARTS: ChartSpec[] = [
   {
     file: 'memory',
     context: 'Memory',
-    title: 'Memory: JavaScript heap retained by the grid',
-    subtitle: 'after garbage collection',
-    rows: perSize('', 'mount/heapMB'),
+    title: 'Memory retained by the grid',
+    subtitle:
+      'JS heap + ArrayBuffers + WebAssembly memory, after garbage collection',
+    rows: perSize('', 'mount/memoryMB'),
+    note:
+      'The JS heap and the ArrayBuffers the grid adds while it mounts, plus all of the WebAssembly memory of the page - ' +
+      'none of these grids uses WebAssembly, but one that does is measured the same way. ' +
+      'The report has the three parts.',
   },
   {
     file: 'sort-1m',
@@ -307,12 +312,20 @@ const CHARTS: ChartSpec[] = [
   },
 ];
 
-/** the columns of the history table */
-const HISTORY_COLUMNS: { label: string; id: string }[] = [
+/**
+ * the columns of the history table - `fallbackId` for the runs from before
+ * `id` was measured
+ */
+const HISTORY_COLUMNS: { label: string; id: string; fallbackId?: string }[] = [
   { label: 'Mount 1M', id: '1m/mount/visibleMs' },
   { label: 'Sort string 1M', id: '1m/sort-string/ascVisibleMs' },
   { label: 'Sort number 1M', id: '1m/sort-number/ascVisibleMs' },
-  { label: 'Memory 1M', id: '1m/mount/heapMB' },
+  // the older runs only measured the JS heap
+  {
+    label: 'Memory 1M',
+    id: '1m/mount/memoryMB',
+    fallbackId: '1m/mount/heapMB',
+  },
   { label: 'Vertical scroll work 1M', id: '1m/scroll-vertical/taskMs' },
   { label: 'Horizontal scroll work 1M', id: '1m/scroll-horizontal/taskMs' },
   { label: 'Update sorted 1M', id: '1m/updates-low-sorted/visibleMs' },
@@ -796,6 +809,7 @@ function buildReadmeSection(
   out.push(
     `Every set of versions measured so far, newest first, with a row for each grid. ` +
       `All the values are times in ms, except memory, in MB - lower is better. ` +
+      `Memory is the JS heap + ArrayBuffers + WebAssembly memory - for the older runs, which measured only the JS heap, it is the JS heap. ` +
       `Runs measured on different machines can't be compared in absolute terms (hosted runners don't all have the same CPU) - compare how the grids relate within a run. ` +
       `The branch of a run has the code, the lockfile and the full results of that run.`,
   );
@@ -812,7 +826,10 @@ function buildReadmeSection(
     const grids = GRID_NAMES.filter((grid) => entry.versions[grid]);
     grids.forEach((grid, index) => {
       const cells = HISTORY_COLUMNS.map((column) => {
-        const value = entry.metrics[column.id]?.values[grid];
+        const metric =
+          entry.metrics[column.id] ??
+          (column.fallbackId ? entry.metrics[column.fallbackId] : undefined);
+        const value = metric?.values[grid];
         return value == null ? '–' : formatNumber(value);
       });
       out.push(
