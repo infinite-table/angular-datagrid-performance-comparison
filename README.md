@@ -480,7 +480,7 @@ The report has these numbers for every run, under each size.
 
 | Id                       |                                                                                            |
 | ------------------------ | ------------------------------------------------------------------------------------------ |
-| `mount`                  | mount the grid with all rows in memory: time to first rows painted, to settled, heap, DOM  |
+| `mount`                  | mount the grid, all rows in memory: time to first rows painted, to settled, memory, DOM    |
 | `sort-string`            | click a string column header - ascending (cold), then descending                           |
 | `sort-number`            | the same, for a number column                                                              |
 | `scroll-jump`            | ten programmatic jumps to far-away scroll positions                                        |
@@ -642,6 +642,20 @@ benchmark doesn't use it. The scheduled runs only look for new 21.x versions.
     schedule debounce timers that do no visible work. An attribute written
     with the value it already had is not counted as a mutation: nothing
     changes on screen, and no frame is committed for it.
+- **Memory** (`mount`), after a full garbage collection, before and after
+  the mount:
+  - the _JS heap_ the grid adds (`JSHeapUsedSize`)
+  - the _ArrayBuffers_ it adds: the memory V8 keeps outside the JS heap,
+    for typed arrays (and external strings) - `backingStorageSize` of
+    `Runtime.getHeapUsage`, without the WebAssembly memory
+  - all of the page's _WebAssembly memory_, from an init script that keeps
+    track of every `WebAssembly.Memory` the page makes. All of it, not only
+    what the mount adds: none of these grids uses WebAssembly, and a grid
+    that does may copy the rows into its memory before the mount (when the
+    page loads). WebAssembly memory never shrinks, so this is the largest
+    size it got to.
+
+  The total of the three is the memory the README charts.
 - **Scrolling uses real input**: `Input.synthesizeScrollGesture` (Chrome's
   input pipeline, threaded scrolling), the same gesture for every grid.
   - frame outcomes from the compositor's `PipelineReporter` trace events:
