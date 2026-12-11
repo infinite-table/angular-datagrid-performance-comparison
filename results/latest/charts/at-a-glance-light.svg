@@ -5,53 +5,53 @@
 <text x="20" y="56" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#6b6a66">time until the rows are painted · ms · lower is better</text>
 <text x="20" y="90" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#52514e">Mount: first rows painted</text>
 <text x="20" y="109.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#52514e">Infinite Table</text>
-<path d="M172,98H224a4,4 0 0 1 4,4V108a4,4 0 0 1 -4,4H172Z" fill="#2a78d6"/>
-<text x="236" y="109.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">508 ms</text>
+<path d="M172,98H223.1a4,4 0 0 1 4,4V108a4,4 0 0 1 -4,4H172Z" fill="#2a78d6"/>
+<text x="235" y="109.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">503 ms</text>
 <text x="20" y="127.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#52514e">PrimeNG Table</text>
-<path d="M172,116H176.8a4,4 0 0 1 4,4V126a4,4 0 0 1 -4,4H172Z" fill="#eb6834"/>
-<text x="189" y="127.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">80.3 ms</text>
+<path d="M172,116H178.1a4,4 0 0 1 4,4V126a4,4 0 0 1 -4,4H172Z" fill="#eb6834"/>
+<text x="190" y="127.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">92.4 ms</text>
 <text x="20" y="145.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#52514e">AG Grid</text>
-<path d="M172,134H233.7a4,4 0 0 1 4,4V144a4,4 0 0 1 -4,4H172Z" fill="#1baf7a"/>
-<text x="246" y="145.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">597 ms</text>
+<path d="M172,134H236.8a4,4 0 0 1 4,4V144a4,4 0 0 1 -4,4H172Z" fill="#1baf7a"/>
+<text x="249" y="145.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">627 ms</text>
 <text x="20" y="163.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#52514e">TanStack Table</text>
-<path d="M172,152H239.4a4,4 0 0 1 4,4V162a4,4 0 0 1 -4,4H172Z" fill="#eda100"/>
-<text x="251" y="163.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">648 ms</text>
+<path d="M172,152H247.2a4,4 0 0 1 4,4V162a4,4 0 0 1 -4,4H172Z" fill="#eda100"/>
+<text x="259" y="163.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">722 ms</text>
 <text x="20" y="181.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#52514e">NG-ZORRO Table</text>
-<path d="M172,170H177.3a4,4 0 0 1 4,4V180a4,4 0 0 1 -4,4H172Z" fill="#a064d8"/>
-<text x="189" y="181.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">84.4 ms</text>
+<path d="M172,170H178.1a4,4 0 0 1 4,4V180a4,4 0 0 1 -4,4H172Z" fill="#a064d8"/>
+<text x="190" y="181.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">91.9 ms</text>
 <line x1="171.5" y1="96" x2="171.5" y2="186" stroke="#c3c2b7" stroke-width="1"/>
 <text x="20" y="214" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#52514e">Sort a string column</text>
 <text x="20" y="233.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#52514e">Infinite Table</text>
-<path d="M172,222H331a4,4 0 0 1 4,4V232a4,4 0 0 1 -4,4H172Z" fill="#2a78d6"/>
-<text x="343" y="233.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">1,479 ms</text>
+<path d="M172,222H346.7a4,4 0 0 1 4,4V232a4,4 0 0 1 -4,4H172Z" fill="#2a78d6"/>
+<text x="359" y="233.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">1,629 ms</text>
 <text x="20" y="251.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#52514e">PrimeNG Table</text>
-<path d="M172,240H323.3a4,4 0 0 1 4,4V250a4,4 0 0 1 -4,4H172Z" fill="#eb6834"/>
-<text x="335" y="251.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">1,409 ms</text>
+<path d="M172,240H333.5a4,4 0 0 1 4,4V250a4,4 0 0 1 -4,4H172Z" fill="#eb6834"/>
+<text x="345" y="251.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">1,508 ms</text>
 <text x="20" y="269.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#52514e">AG Grid</text>
-<path d="M172,258H553a4,4 0 0 1 4,4V268a4,4 0 0 1 -4,4H172Z" fill="#1baf7a"/>
-<text x="565" y="269.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">3,493 ms</text>
+<path d="M172,258H536.3a4,4 0 0 1 4,4V268a4,4 0 0 1 -4,4H172Z" fill="#1baf7a"/>
+<text x="548" y="269.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">3,357 ms</text>
 <text x="20" y="287.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#52514e">TanStack Table</text>
 <path d="M172,276H626a4,4 0 0 1 4,4V286a4,4 0 0 1 -4,4H172Z" fill="#eda100"/>
-<text x="638" y="287.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">4,156 ms</text>
+<text x="638" y="287.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">4,175 ms</text>
 <text x="20" y="305.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#52514e">NG-ZORRO Table</text>
-<path d="M172,294H295.3a4,4 0 0 1 4,4V304a4,4 0 0 1 -4,4H172Z" fill="#a064d8"/>
-<text x="307" y="305.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">1,155 ms</text>
+<path d="M172,294H324.4a4,4 0 0 1 4,4V304a4,4 0 0 1 -4,4H172Z" fill="#a064d8"/>
+<text x="336" y="305.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">1,426 ms</text>
 <line x1="171.5" y1="220" x2="171.5" y2="310" stroke="#c3c2b7" stroke-width="1"/>
 <text x="20" y="338" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#52514e">Sort a number column</text>
 <text x="20" y="357.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#52514e">Infinite Table</text>
-<path d="M172,346H229.2a4,4 0 0 1 4,4V356a4,4 0 0 1 -4,4H172Z" fill="#2a78d6"/>
-<text x="241" y="357.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">556 ms</text>
+<path d="M172,346H226.3a4,4 0 0 1 4,4V356a4,4 0 0 1 -4,4H172Z" fill="#2a78d6"/>
+<text x="238" y="357.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">531 ms</text>
 <text x="20" y="375.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#52514e">PrimeNG Table</text>
-<path d="M172,364H299.1a4,4 0 0 1 4,4V374a4,4 0 0 1 -4,4H172Z" fill="#eb6834"/>
-<text x="311" y="375.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">1,190 ms</text>
+<path d="M172,364H307.3a4,4 0 0 1 4,4V374a4,4 0 0 1 -4,4H172Z" fill="#eb6834"/>
+<text x="319" y="375.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">1,270 ms</text>
 <text x="20" y="393.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#52514e">AG Grid</text>
-<path d="M172,382H535.2a4,4 0 0 1 4,4V392a4,4 0 0 1 -4,4H172Z" fill="#1baf7a"/>
-<text x="547" y="393.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">3,332 ms</text>
+<path d="M172,382H476.2a4,4 0 0 1 4,4V392a4,4 0 0 1 -4,4H172Z" fill="#1baf7a"/>
+<text x="488" y="393.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">2,809 ms</text>
 <text x="20" y="411.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#52514e">TanStack Table</text>
-<path d="M172,400H572.1a4,4 0 0 1 4,4V410a4,4 0 0 1 -4,4H172Z" fill="#eda100"/>
-<text x="584" y="411.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">3,667 ms</text>
+<path d="M172,400H533.4a4,4 0 0 1 4,4V410a4,4 0 0 1 -4,4H172Z" fill="#eda100"/>
+<text x="545" y="411.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">3,330 ms</text>
 <text x="20" y="429.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#52514e">NG-ZORRO Table</text>
-<path d="M172,418H272a4,4 0 0 1 4,4V428a4,4 0 0 1 -4,4H172Z" fill="#a064d8"/>
-<text x="284" y="429.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">943 ms</text>
+<path d="M172,418H256.1a4,4 0 0 1 4,4V428a4,4 0 0 1 -4,4H172Z" fill="#a064d8"/>
+<text x="268" y="429.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">803 ms</text>
 <line x1="171.5" y1="344" x2="171.5" y2="434" stroke="#c3c2b7" stroke-width="1"/>
 </svg>
