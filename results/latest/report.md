@@ -1,11 +1,11 @@
 # Infinite Table vs PrimeNG Table vs AG Grid vs TanStack Table vs NG-ZORRO Table — benchmark report
 
-- Run: `ci` · 2026-12-10T23:14:31.214Z
-- Infinite Table 12.1.0 · PrimeNG Table 21.1.10 · AG Grid 37.0.0 · TanStack Table 9.3.2 · NG-ZORRO Table 22.2.1
+- Run: `ci` · 2026-12-15T14:15:32.265Z
+- Infinite Table 12.1.1 · PrimeNG Table 21.1.10 · AG Grid 37.0.0 · TanStack Table 9.3.2 · NG-ZORRO Table 22.2.1
 - 1,000,000 rows (data checksum `1000000:19e5eebe`) × 20 columns, identical data for every grid
 - Chrome 136.0.7103.25 · headless · CPU throttling 1× · viewport 1400×1000
 - 5 measured runs per grid per scenario (+1 warmup, discarded), interleaved, fresh browser context per run
-- Linux 7.0.0-1020-azure x64 · AMD EPYC 9V74 80-Core Processor × 4
+- Linux 7.0.0-1018-aws x64 · Intel(R) Xeon(R) 6975P-C × 4
 - Served from http://localhost:5580/
 - Grid body: 759-760 px high, with the same number of rows in view in every grid (to get there, the setup made the boxes taller: Infinite +24 px, AG Grid +3 px, TanStack +2 px)
 
@@ -27,14 +27,14 @@ Mount the grid with all the rows (data already in memory). "Visible" = from setS
 
 | Metric | Infinite median (sd) | PrimeNG median (sd) | AG Grid median (sd) | TanStack median (sd) | NG-ZORRO median (sd) | Infinite vs PrimeNG | Infinite vs AG Grid | Infinite vs TanStack | Infinite vs NG-ZORRO |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Time to first rows painted (lower is better) | 503 ms (±17.3) | 92.4 ms (±2.90) | 627 ms (±4.06) | 722 ms (±17.2) | 91.9 ms (±3.67) | 5.44 × (5.24–5.82) **PrimeNG** | 0.80 × (0.78–0.85) **Infinite** | 0.70 × (0.67–0.74) **Infinite** | 5.47 × (5.09–5.78) **NG-ZORRO** |
-| Time until settled (lower is better) | 534 ms (±15.8) | 92.4 ms (±2.90) | 737 ms (±5.26) | 722 ms (±17.2) | 125 ms (±3.75) | 5.78 × (5.60–6.16) **PrimeNG** | 0.72 × (0.71–0.76) **Infinite** | 0.74 × (0.72–0.78) **Infinite** | 4.28 × (4.03–4.50) **NG-ZORRO** |
-| Main thread: layout (lower is better) | 3.38 ms (±0.08) | 10.1 ms (±0.38) | 5.91 ms (±0.11) | 3.97 ms (±0.05) | 8.07 ms (±0.09) | 0.33 × (0.32–0.35) **Infinite** | 0.57 × (0.55–0.59) **Infinite** | 0.85 × (0.82–0.87) **Infinite** | 0.42 × (0.41–0.43) **Infinite** |
-| Main thread: style recalc (lower is better) | 6.59 ms (±0.08) | 5.76 ms (±0.03) | 12.8 ms (±0.31) | 1.79 ms (±0.26) | 7.86 ms (±0.26) | 1.15 × (1.14–1.17) **PrimeNG** | 0.52 × (0.51–0.54) **Infinite** | 3.68 × (2.92–4.11) **TanStack** | 0.84 × (0.80–0.87) **Infinite** |
-| Main thread: all tasks (lower is better) | 555 ms (±16.8) | 94.0 ms (±3.03) | 639 ms (±4.07) | 733 ms (±13.5) | 223 ms (±5.18) | 5.91 × (5.74–6.35) **PrimeNG** | 0.87 × (0.85–0.92) **Infinite** | 0.76 × (0.74–0.80) **Infinite** | 2.49 × (2.39–2.64) **NG-ZORRO** |
-| Memory retained by grid: total (lower is better) | 90.7 MB (±0.04) | 2.16 MB (±0.00) | 201 MB (±0.00) | 304 MB (±0.00) | 14.2 MB (±0.00) | 41.9 × (41.9–41.9) **PrimeNG** | 0.45 × (0.45–0.45) **Infinite** | 0.30 × (0.30–0.30) **Infinite** | 6.38 × (6.38–6.38) **NG-ZORRO** |
-| JS heap retained by grid (lower is better) | 90.7 MB (±0.04) | 2.16 MB (±0.00) | 201 MB (±0.00) | 288 MB (±0.00) | 14.2 MB (±0.00) | 42.0 × (41.9–42.0) **PrimeNG** | 0.45 × (0.45–0.45) **Infinite** | 0.31 × (0.31–0.31) **Infinite** | 6.39 × (6.38–6.39) **NG-ZORRO** |
-| ArrayBuffers retained by grid (lower is better) | 0.00 MB (±0.00) | 0.00 MB (±0.00) | 0.06 MB (±0.00) | 15.3 MB (±0.00) | 0.00 MB (±0.00) | 1.08 × (1.02–1.08) **PrimeNG** | 0.05 × (0.05–0.05) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.74 × (0.70–0.74) **Infinite** |
+| Time to first rows painted (lower is better) | 511 ms (±7.72) | 82.4 ms (±1.86) | 599 ms (±9.29) | 644 ms (±3.99) | 84.8 ms (±1.40) | 6.20 × (6.01–6.41) **PrimeNG** | 0.85 × (0.83–0.87) **Infinite** | 0.79 × (0.78–0.81) **Infinite** | 6.02 × (5.88–6.19) **NG-ZORRO** |
+| Time until settled (lower is better) | 535 ms (±8.21) | 82.4 ms (±1.86) | 702 ms (±9.67) | 644 ms (±3.99) | 111 ms (±10.3) | 6.50 × (6.30–6.73) **PrimeNG** | 0.76 × (0.74–0.78) **Infinite** | 0.83 × (0.81–0.85) **Infinite** | 4.82 × (4.05–5.06) **NG-ZORRO** |
+| Main thread: layout (lower is better) | 3.10 ms (±0.17) | 8.38 ms (±0.15) | 6.90 ms (±0.72) | 3.65 ms (±0.04) | 7.95 ms (±0.61) | 0.37 × (0.36–0.41) **Infinite** | 0.45 × (0.40–0.53) **Infinite** | 0.85 × (0.83–0.95) **Infinite** | 0.39 × (0.37–0.45) **Infinite** |
+| Main thread: style recalc (lower is better) | 6.12 ms (±0.32) | 4.96 ms (±0.06) | 11.6 ms (±0.37) | 1.46 ms (±0.08) | 6.74 ms (±0.31) | 1.23 × (1.16–1.33) **PrimeNG** | 0.53 × (0.50–0.57) **Infinite** | 4.21 × (3.91–4.53) **TanStack** | 0.91 × (0.81–0.98) **Infinite** |
+| Main thread: all tasks (lower is better) | 549 ms (±5.97) | 83.9 ms (±1.88) | 657 ms (±27.8) | 646 ms (±3.92) | 206 ms (±3.53) | 6.54 × (6.36–6.75) **PrimeNG** | 0.84 × (0.82–0.91) **Infinite** | 0.85 × (0.84–0.86) **Infinite** | 2.67 × (2.58–2.71) **NG-ZORRO** |
+| Memory retained by grid: total (lower is better) | 90.6 MB (±0.05) | 2.16 MB (±0.00) | 201 MB (±0.00) | 304 MB (±0.06) | 14.2 MB (±0.00) | 41.9 × (41.9–41.9) **PrimeNG** | 0.45 × (0.45–0.45) **Infinite** | 0.30 × (0.30–0.30) **Infinite** | 6.38 × (6.38–6.39) **NG-ZORRO** |
+| JS heap retained by grid (lower is better) | 90.6 MB (±0.05) | 2.16 MB (±0.00) | 201 MB (±0.00) | 288 MB (±0.06) | 14.2 MB (±0.00) | 41.9 × (41.9–42.0) **PrimeNG** | 0.45 × (0.45–0.45) **Infinite** | 0.31 × (0.31–0.31) **Infinite** | 6.38 × (6.38–6.39) **NG-ZORRO** |
+| ArrayBuffers retained by grid (lower is better) | 0.00 MB (±0.00) | 0.00 MB (±0.00) | 0.06 MB (±0.00) | 15.3 MB (±0.00) | 0.00 MB (±0.00) | 1.34 × (1.34–1.40) **PrimeNG** | 0.06 × (0.06–0.07) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.92 × (0.92–0.96) **Infinite** |
 | WebAssembly memory (lower is better) | 0.00 MB (±0.00) | 0.00 MB (±0.00) | 0.00 MB (±0.00) | 0.00 MB (±0.00) | 0.00 MB (±0.00) | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ |
 | DOM elements in grid (lower is better) | 609 (±0.00) | 1068 (±0.00) | 634 (±0.00) | 352 (±0.00) | 797 (±0.00) | 0.57 × (0.57–0.57) **Infinite** | 0.96 × (0.96–0.96) **Infinite** | 1.73 × (1.73–1.73) **TanStack** | 0.76 × (0.76–0.76) **Infinite** |
 
@@ -44,12 +44,12 @@ Click the "code" column header (string column, unique-ish values) - first click 
 
 | Metric | Infinite median (sd) | PrimeNG median (sd) | AG Grid median (sd) | TanStack median (sd) | NG-ZORRO median (sd) | Infinite vs PrimeNG | Infinite vs AG Grid | Infinite vs TanStack | Infinite vs NG-ZORRO |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Ascending: click to sorted rows painted (lower is better) | 1629 ms (±34.0) | 1508 ms (±35.7) | 3357 ms (±64.3) | 4175 ms (±104) | 1426 ms (±20.9) | 1.08 × (1.04–1.13) **PrimeNG** | 0.49 × (0.47–0.50) **Infinite** | 0.39 × (0.37–0.41) **Infinite** | 1.14 × (1.12–1.20) **NG-ZORRO** |
-| Ascending: click to settled (lower is better) | 1631 ms (±34.0) | 1508 ms (±35.7) | 3357 ms (±64.3) | 4175 ms (±104) | 1426 ms (±20.9) | 1.08 × (1.04–1.13) **PrimeNG** | 0.49 × (0.47–0.50) **Infinite** | 0.39 × (0.37–0.41) **Infinite** | 1.14 × (1.13–1.20) **NG-ZORRO** |
-| Descending: click to sorted rows painted (lower is better) | 611 ms (±26.0) | 277 ms (±3.21) | 3336 ms (±33.4) | 4131 ms (±65.8) | 1463 ms (±20.4) | 2.21 × (2.13–2.39) **PrimeNG** | 0.18 × (0.18–0.20) **Infinite** | 0.15 × (0.14–0.16) **Infinite** | 0.42 × (0.40–0.45) **Infinite** |
-| Descending: click to settled (lower is better) | 611 ms (±26.0) | 277 ms (±3.21) | 3336 ms (±33.4) | 4131 ms (±65.8) | 1463 ms (±20.4) | 2.21 × (2.13–2.39) **PrimeNG** | 0.18 × (0.18–0.20) **Infinite** | 0.15 × (0.14–0.16) **Infinite** | 0.42 × (0.40–0.45) **Infinite** |
-| Ascending: main thread, all tasks (lower is better) | 1683 ms (±33.2) | 1624 ms (±49.5) | 3606 ms (±55.2) | 4176 ms (±104) | 1491 ms (±22.3) | 1.04 × (0.98–1.08) ≈ | 0.47 × (0.45–0.48) **Infinite** | 0.40 × (0.39–0.42) **Infinite** | 1.13 × (1.11–1.18) **NG-ZORRO** |
-| Descending: main thread, all tasks (lower is better) | 627 ms (±26.5) | 277 ms (±3.25) | 3338 ms (±33.4) | 4131 ms (±65.9) | 1464 ms (±20.4) | 2.26 × (2.19–2.45) **PrimeNG** | 0.19 × (0.18–0.20) **Infinite** | 0.15 × (0.15–0.16) **Infinite** | 0.43 × (0.41–0.46) **Infinite** |
+| Ascending: click to sorted rows painted (lower is better) | 1449 ms (±71.9) | 1394 ms (±106) | 3466 ms (±338) | 4234 ms (±214) | 1204 ms (±73.3) | 1.04 × (0.94–1.15) ≈ | 0.42 × (0.37–0.46) **Infinite** | 0.34 × (0.32–0.38) **Infinite** | 1.20 × (1.13–1.38) **NG-ZORRO** |
+| Ascending: click to settled (lower is better) | 1451 ms (±72.0) | 1394 ms (±106) | 3466 ms (±338) | 4234 ms (±214) | 1204 ms (±73.3) | 1.04 × (0.95–1.15) ≈ | 0.42 × (0.37–0.46) **Infinite** | 0.34 × (0.32–0.38) **Infinite** | 1.21 × (1.13–1.38) **NG-ZORRO** |
+| Descending: click to sorted rows painted (lower is better) | 602 ms (±27.1) | 280 ms (±4.61) | 3419 ms (±305) | 4066 ms (±250) | 1260 ms (±95.3) | 2.15 × (2.00–2.24) **PrimeNG** | 0.18 × (0.16–0.20) **Infinite** | 0.15 × (0.14–0.16) **Infinite** | 0.48 × (0.44–0.56) **Infinite** |
+| Descending: click to settled (lower is better) | 602 ms (±27.1) | 280 ms (±4.61) | 3419 ms (±305) | 4066 ms (±250) | 1260 ms (±95.3) | 2.15 × (2.00–2.24) **PrimeNG** | 0.18 × (0.16–0.20) **Infinite** | 0.15 × (0.14–0.16) **Infinite** | 0.48 × (0.44–0.56) **Infinite** |
+| Ascending: main thread, all tasks (lower is better) | 1494 ms (±81.0) | 1501 ms (±126) | 3664 ms (±349) | 4235 ms (±214) | 1235 ms (±89.9) | 0.99 × (0.86–1.08) ≈ | 0.41 × (0.35–0.45) **Infinite** | 0.35 × (0.33–0.40) **Infinite** | 1.21 × (1.12–1.42) **NG-ZORRO** |
+| Descending: main thread, all tasks (lower is better) | 611 ms (±27.2) | 281 ms (±4.68) | 3423 ms (±305) | 4066 ms (±250) | 1261 ms (±95.3) | 2.18 × (2.03–2.28) **PrimeNG** | 0.18 × (0.16–0.20) **Infinite** | 0.15 × (0.14–0.17) **Infinite** | 0.48 × (0.45–0.57) **Infinite** |
 
 ## sort-number - 1,000,000 rows
 
@@ -57,12 +57,12 @@ Click the "salary" column header (number column, unique-ish values) - first clic
 
 | Metric | Infinite median (sd) | PrimeNG median (sd) | AG Grid median (sd) | TanStack median (sd) | NG-ZORRO median (sd) | Infinite vs PrimeNG | Infinite vs AG Grid | Infinite vs TanStack | Infinite vs NG-ZORRO |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Ascending: click to sorted rows painted (lower is better) | 531 ms (±10.9) | 1270 ms (±23.0) | 2809 ms (±28.8) | 3330 ms (±96.8) | 803 ms (±5.77) | 0.42 × (0.40–0.43) **Infinite** | 0.19 × (0.18–0.19) **Infinite** | 0.16 × (0.15–0.17) **Infinite** | 0.66 × (0.63–0.67) **Infinite** |
-| Ascending: click to settled (lower is better) | 533 ms (±11.0) | 1270 ms (±23.0) | 2809 ms (±28.8) | 3330 ms (±96.8) | 803 ms (±5.77) | 0.42 × (0.40–0.43) **Infinite** | 0.19 × (0.18–0.19) **Infinite** | 0.16 × (0.15–0.17) **Infinite** | 0.66 × (0.64–0.67) **Infinite** |
-| Descending: click to sorted rows painted (lower is better) | 515 ms (±42.8) | 435 ms (±1.26) | 2897 ms (±42.9) | 3227 ms (±66.4) | 812 ms (±14.3) | 1.19 × (1.16–1.38) **PrimeNG** | 0.18 × (0.17–0.21) **Infinite** | 0.16 × (0.16–0.19) **Infinite** | 0.63 × (0.61–0.74) **Infinite** |
-| Descending: click to settled (lower is better) | 515 ms (±42.8) | 435 ms (±1.26) | 2897 ms (±42.9) | 3227 ms (±66.4) | 812 ms (±14.3) | 1.19 × (1.16–1.38) **PrimeNG** | 0.18 × (0.17–0.21) **Infinite** | 0.16 × (0.16–0.19) **Infinite** | 0.63 × (0.61–0.74) **Infinite** |
-| Ascending: main thread, all tasks (lower is better) | 583 ms (±9.78) | 1417 ms (±32.1) | 3041 ms (±17.7) | 3455 ms (±277) | 913 ms (±38.1) | 0.41 × (0.40–0.43) **Infinite** | 0.19 × (0.19–0.20) **Infinite** | 0.17 × (0.15–0.18) **Infinite** | 0.64 × (0.58–0.65) **Infinite** |
-| Descending: main thread, all tasks (lower is better) | 528 ms (±40.9) | 571 ms (±32.3) | 3152 ms (±35.8) | 3228 ms (±64.2) | 930 ms (±31.7) | 0.93 × (0.84–1.07) ≈ | 0.17 × (0.16–0.19) **Infinite** | 0.16 × (0.16–0.19) **Infinite** | 0.57 × (0.53–0.65) **Infinite** |
+| Ascending: click to sorted rows painted (lower is better) | 570 ms (±19.2) | 1200 ms (±47.4) | 3312 ms (±126) | 3580 ms (±102) | 931 ms (±54.8) | 0.47 × (0.44–0.51) **Infinite** | 0.17 × (0.16–0.18) **Infinite** | 0.16 × (0.15–0.17) **Infinite** | 0.61 × (0.56–0.66) **Infinite** |
+| Ascending: click to settled (lower is better) | 572 ms (±19.3) | 1200 ms (±47.4) | 3312 ms (±126) | 3580 ms (±102) | 931 ms (±54.8) | 0.48 × (0.45–0.51) **Infinite** | 0.17 × (0.16–0.18) **Infinite** | 0.16 × (0.15–0.17) **Infinite** | 0.61 × (0.56–0.66) **Infinite** |
+| Descending: click to sorted rows painted (lower is better) | 562 ms (±42.7) | 441 ms (±4.87) | 3325 ms (±98.7) | 3607 ms (±158) | 997 ms (±62.0) | 1.27 × (1.18–1.43) **PrimeNG** | 0.17 × (0.16–0.19) **Infinite** | 0.16 × (0.14–0.18) **Infinite** | 0.56 × (0.52–0.66) **Infinite** |
+| Descending: click to settled (lower is better) | 562 ms (±42.7) | 441 ms (±4.87) | 3325 ms (±98.7) | 3607 ms (±158) | 997 ms (±62.0) | 1.27 × (1.18–1.43) **PrimeNG** | 0.17 × (0.16–0.19) **Infinite** | 0.16 × (0.14–0.18) **Infinite** | 0.56 × (0.52–0.66) **Infinite** |
+| Ascending: main thread, all tasks (lower is better) | 621 ms (±21.3) | 1310 ms (±71.9) | 3507 ms (±123) | 4022 ms (±114) | 1065 ms (±64.1) | 0.47 × (0.43–0.51) **Infinite** | 0.18 × (0.16–0.18) **Infinite** | 0.15 × (0.14–0.16) **Infinite** | 0.58 × (0.53–0.64) **Infinite** |
+| Descending: main thread, all tasks (lower is better) | 572 ms (±44.7) | 588 ms (±42.2) | 3523 ms (±103) | 3608 ms (±158) | 1138 ms (±79.9) | 0.97 × (0.87–1.13) ≈ | 0.16 × (0.15–0.18) **Infinite** | 0.16 × (0.15–0.18) **Infinite** | 0.50 × (0.47–0.59) **Infinite** |
 
 ## scroll-jump - 1,000,000 rows
 
@@ -70,10 +70,10 @@ Programmatic jumps to 10 far-away scroll positions (like dragging the scrollbar 
 
 | Metric | Infinite median (sd) | PrimeNG median (sd) | AG Grid median (sd) | TanStack median (sd) | NG-ZORRO median (sd) | Infinite vs PrimeNG | Infinite vs AG Grid | Infinite vs TanStack | Infinite vs NG-ZORRO |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Jump to rows painted (median of jumps) (lower is better) | 31.8 ms (±0.67) | 43.0 ms (±1.19) | 28.5 ms (±0.41) | 21.5 ms (±0.51) | 19.6 ms (±0.42) | 0.74 × (0.72–0.78) **Infinite** | 1.12 × (1.09–1.16) **AG Grid** | 1.48 × (1.44–1.54) **TanStack** | 1.62 × (1.60–1.71) **NG-ZORRO** |
-| Jump to rows painted (worst jump) (lower is better) | 45.9 ms (±8.55) | 55.1 ms (±0.77) | 53.3 ms (±1.96) | 50.9 ms (±1.94) | 27.5 ms (±2.23) | 0.83 × (0.78–1.17) ≈ | 0.86 × (0.81–1.21) ≈ | 0.90 × (0.84–1.26) ≈ | 1.67 × (1.50–2.34) **NG-ZORRO** |
-| Jump to settled (median of jumps) (lower is better) | 31.8 ms (±0.67) | 43.0 ms (±1.19) | 28.5 ms (±0.41) | 21.5 ms (±0.51) | 19.6 ms (±0.42) | 0.74 × (0.72–0.78) **Infinite** | 1.12 × (1.09–1.16) **AG Grid** | 1.48 × (1.44–1.54) **TanStack** | 1.62 × (1.60–1.71) **NG-ZORRO** |
-| Main thread, all tasks (all jumps) (lower is better) | 448 ms (±6.60) | 527 ms (±7.33) | 484 ms (±6.36) | 476 ms (±4.61) | 297 ms (±5.46) | 0.85 × (0.83–0.88) **Infinite** | 0.93 × (0.90–0.95) **Infinite** | 0.94 × (0.92–0.96) **Infinite** | 1.51 × (1.46–1.55) **NG-ZORRO** |
+| Jump to rows painted (median of jumps) (lower is better) | 29.5 ms (±0.41) | 37.8 ms (±0.85) | 24.8 ms (±0.19) | 19.5 ms (±0.46) | 18.0 ms (±0.89) | 0.78 × (0.76–0.80) **Infinite** | 1.19 × (1.16–1.21) **AG Grid** | 1.52 × (1.48–1.59) **TanStack** | 1.64 × (1.50–1.69) **NG-ZORRO** |
+| Jump to rows painted (worst jump) (lower is better) | 50.4 ms (±4.17) | 48.9 ms (±1.99) | 56.3 ms (±2.61) | 47.7 ms (±2.91) | 26.1 ms (±1.36) | 1.03 × (0.88–1.10) ≈ | 0.90 × (0.76–0.97) **Infinite** | 1.06 × (0.89–1.12) ≈ | 1.93 × (1.64–2.14) **NG-ZORRO** |
+| Jump to settled (median of jumps) (lower is better) | 29.5 ms (±0.41) | 37.8 ms (±0.85) | 24.8 ms (±0.19) | 19.5 ms (±0.46) | 18.0 ms (±0.89) | 0.78 × (0.76–0.80) **Infinite** | 1.19 × (1.16–1.21) **AG Grid** | 1.52 × (1.48–1.59) **TanStack** | 1.64 × (1.50–1.69) **NG-ZORRO** |
+| Main thread, all tasks (all jumps) (lower is better) | 424 ms (±5.37) | 476 ms (±6.84) | 450 ms (±2.30) | 453 ms (±3.13) | 286 ms (±7.30) | 0.89 × (0.87–0.90) **Infinite** | 0.94 × (0.92–0.95) **Infinite** | 0.94 × (0.91–0.95) **Infinite** | 1.48 × (1.42–1.52) **NG-ZORRO** |
 
 ## scroll-vertical - 1,000,000 rows
 
@@ -81,17 +81,17 @@ Wheel-scroll down 24000px at 8000px/s (Input.synthesizeScrollGesture - real inpu
 
 | Metric | Infinite median (sd) | PrimeNG median (sd) | AG Grid median (sd) | TanStack median (sd) | NG-ZORRO median (sd) | Infinite vs PrimeNG | Infinite vs AG Grid | Infinite vs TanStack | Infinite vs NG-ZORRO |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Frames fully presented (higher is better) | 78.8 % (±6.22) | 59.6 % (±0.40) | 50.8 % (±2.66) | 62.0 % (±1.81) | 53.8 % (±1.22) | 1.32 × (1.10–1.35) **Infinite** | 1.55 × (1.28–1.58) **Infinite** | 1.27 × (1.05–1.36) **Infinite** | 1.46 × (1.21–1.52) **Infinite** |
-| Frames presented without main-thread update (lower is better) | 20.6 % (±5.96) | 40.4 % (±0.40) | 48.9 % (±2.67) | 37.6 % (±1.95) | 45.9 % (±1.27) | 0.51 × (0.49–0.84) **Infinite** | 0.42 × (0.40–0.69) **Infinite** | 0.55 × (0.49–0.90) **Infinite** | 0.45 × (0.43–0.74) **Infinite** |
-| Frames dropped (lower is better) | 0.58 % (±0.39) | 0.00 % (±0.00) | 0.28 % (±0.01) | 0.34 % (±0.46) | 0.00 % (±0.26) | +0.58 (0.00 to +0.87) ≈ | 2.07 × (0.00–3.10) ≈ | 1.71 × (0.00–2.56) ≈ | +0.58 (-0.01 to +0.87) ≈ |
-| Main thread frame rate (rAF) (higher is better) | 53.9 fps (±1.13) | 43.5 fps (±0.28) | 60.0 fps (±0.00) | 60.0 fps (±0.43) | 60.0 fps (±0.00) | 1.24 × (1.19–1.26) **Infinite** | 0.90 × (0.86–0.91) **AG Grid** | 0.90 × (0.86–0.91) **TanStack** | 0.90 × (0.86–0.91) **NG-ZORRO** |
-| p95 rAF frame interval (lower is better) | 33.3 ms (±3.18) | 33.4 ms (±0.00) | 16.7 ms (±0.05) | 16.8 ms (±0.05) | 16.7 ms (±0.04) | 1.00 × (0.82–1.00) **Infinite** | 1.99 × (1.64–1.99) **AG Grid** | 1.98 × (1.63–1.99) **TanStack** | 1.99 × (1.64–1.99) **NG-ZORRO** |
-| Worst rAF frame interval (lower is better) | 117 ms (±0.09) | 83.4 ms (±0.04) | 16.8 ms (±0.00) | 16.8 ms (±22.3) | 16.8 ms (±0.00) | 1.40 × (1.40–1.40) **PrimeNG** | 6.95 × (6.93–6.95) **AG Grid** | 6.95 × (1.75–6.95) **TanStack** | 6.95 × (6.93–6.95) **NG-ZORRO** |
-| rAF intervals > 25ms (lower is better) | 6.02 % (±1.40) | 34.1 % (±0.36) | 0.00 % (±0.00) | 0.00 % (±0.24) | 0.00 % (±0.00) | 0.18 × (0.16–0.26) **Infinite** | +6.02 (+5.36 to +8.75) **AG Grid** | +6.02 (+5.36 to +8.75) **TanStack** | +6.02 (+5.36 to +8.75) **NG-ZORRO** |
+| Frames fully presented (higher is better) | 79.4 % (±0.75) | 59.3 % (±0.26) | 50.1 % (±2.64) | 61.8 % (±0.54) | 53.6 % (±1.39) | 1.34 × (1.32–1.35) **Infinite** | 1.58 × (1.42–1.60) **Infinite** | 1.28 × (1.26–1.29) **Infinite** | 1.48 × (1.46–1.57) **Infinite** |
+| Frames presented without main-thread update (lower is better) | 20.3 % (±0.82) | 40.7 % (±0.26) | 49.4 % (±2.63) | 37.6 % (±0.42) | 46.4 % (±1.39) | 0.50 × (0.49–0.54) **Infinite** | 0.41 × (0.40–0.47) **Infinite** | 0.54 × (0.53–0.58) **Infinite** | 0.44 × (0.41–0.47) **Infinite** |
+| Frames dropped (lower is better) | 0.00 % (±0.26) | 0.00 % (±0.00) | 0.28 % (±0.12) | 0.34 % (±0.18) | 0.00 % (±0.00) | 0.00 (0.00 to +0.58) ≈ | 0.00 × (0.00–2.08) ≈ | 0.00 × (0.00–1.68) ≈ | 0.00 (0.00 to +0.58) ≈ |
+| Main thread frame rate (rAF) (higher is better) | 54.5 fps (±0.83) | 43.2 fps (±0.18) | 60.0 fps (±0.14) | 60.0 fps (±0.18) | 60.0 fps (±0.15) | 1.26 × (1.24–1.28) **Infinite** | 0.91 × (0.89–0.92) **AG Grid** | 0.91 × (0.89–0.92) **TanStack** | 0.91 × (0.89–0.92) **NG-ZORRO** |
+| p95 rAF frame interval (lower is better) | 16.8 ms (±9.04) | 33.4 ms (±0.00) | 16.7 ms (±0.00) | 16.7 ms (±0.05) | 16.7 ms (±0.05) | 0.50 × (0.50–1.00) **Infinite** | 1.01 × (1.01–1.99) **AG Grid** | 1.01 × (1.00–1.99) **TanStack** | 1.01 × (1.00–1.99) **NG-ZORRO** |
+| Worst rAF frame interval (lower is better) | 117 ms (±0.04) | 83.3 ms (±0.04) | 16.8 ms (±7.42) | 16.8 ms (±9.06) | 16.8 ms (±7.38) | 1.40 × (1.40–1.40) **PrimeNG** | 6.95 × (3.49–6.95) **AG Grid** | 6.95 × (3.49–6.95) **TanStack** | 6.95 × (3.50–6.95) **NG-ZORRO** |
+| rAF intervals > 25ms (lower is better) | 4.76 % (±1.30) | 35.1 % (±0.23) | 0.00 % (±0.24) | 0.00 % (±0.30) | 0.00 % (±0.24) | 0.14 × (0.10–0.19) **Infinite** | +4.76 (+3.51 to +6.63) **AG Grid** | +4.76 (+3.51 to +6.63) **TanStack** | +4.76 (+3.51 to +6.63) **NG-ZORRO** |
 | Long animation frames: total blocking (lower is better) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ |
-| Main thread: layout (lower is better) | 78.9 ms (±1.77) | 148 ms (±1.86) | 371 ms (±8.25) | 81.0 ms (±4.80) | 181 ms (±2.29) | 0.54 × (0.52–0.55) **Infinite** | 0.21 × (0.20–0.22) **Infinite** | 0.97 × (0.87–1.02) ≈ | 0.44 × (0.42–0.45) **Infinite** |
-| Main thread: style recalc (lower is better) | 236 ms (±7.57) | 187 ms (±2.26) | 107 ms (±3.40) | 41.5 ms (±0.58) | 221 ms (±9.71) | 1.26 × (1.23–1.34) **PrimeNG** | 2.22 × (2.10–2.33) **AG Grid** | 5.69 × (5.54–6.02) **TanStack** | 1.07 × (0.98–1.13) ≈ |
-| Main thread: all tasks (lower is better) | 1588 ms (±25.6) | 1399 ms (±16.0) | 1375 ms (±16.8) | 1028 ms (±22.4) | 1479 ms (±21.3) | 1.13 × (1.11–1.15) **PrimeNG** | 1.15 × (1.13–1.18) **AG Grid** | 1.55 × (1.49–1.58) **TanStack** | 1.07 × (1.05–1.10) **NG-ZORRO** |
+| Main thread: layout (lower is better) | 75.9 ms (±2.63) | 123 ms (±0.36) | 340 ms (±3.78) | 85.4 ms (±3.15) | 164 ms (±3.71) | 0.62 × (0.61–0.66) **Infinite** | 0.22 × (0.22–0.24) **Infinite** | 0.89 × (0.83–0.96) **Infinite** | 0.46 × (0.45–0.50) **Infinite** |
+| Main thread: style recalc (lower is better) | 221 ms (±9.79) | 163 ms (±1.01) | 112 ms (±5.59) | 42.0 ms (±0.66) | 218 ms (±4.03) | 1.35 × (1.31–1.44) **PrimeNG** | 1.97 × (1.88–2.15) **AG Grid** | 5.26 × (5.05–5.62) **TanStack** | 1.02 × (0.98–1.09) ≈ |
+| Main thread: all tasks (lower is better) | 1527 ms (±43.6) | 1352 ms (±9.30) | 1392 ms (±21.3) | 1071 ms (±18.4) | 1437 ms (±29.2) | 1.13 × (1.10–1.17) **PrimeNG** | 1.10 × (1.06–1.14) **AG Grid** | 1.43 × (1.36–1.48) **TanStack** | 1.06 × (1.02–1.11) **NG-ZORRO** |
 
 ## scroll-horizontal - 1,000,000 rows
 
@@ -99,17 +99,17 @@ Wheel-scroll right/left over all columns, 4 sweeps at 4000px/s (Input.synthesize
 
 | Metric | Infinite median (sd) | PrimeNG median (sd) | AG Grid median (sd) | TanStack median (sd) | NG-ZORRO median (sd) | Infinite vs PrimeNG | Infinite vs AG Grid | Infinite vs TanStack | Infinite vs NG-ZORRO |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Frames fully presented (higher is better) | 94.3 % (±3.32) | 96.7 % (±0.02) | 100 % (±7.45) | 100 % (±14.2) | 82.2 % (±1.20) | 0.98 × (0.92–0.98) **PrimeNG** | 0.94 × (0.89–1.13) ≈ | 0.94 × (0.89–1.37) ≈ | 1.15 × (1.07–1.17) **Infinite** |
-| Frames presented without main-thread update (lower is better) | 5.67 % (±3.32) | 3.28 % (±0.02) | 0.00 % (±7.11) | 0.00 % (±13.6) | 17.8 % (±1.20) | 1.73 × (1.49–3.41) **PrimeNG** | +5.67 (-10.2 to +11.2) ≈ | +5.67 (-24.3 to +11.2) ≈ | 0.32 × (0.27–0.66) **Infinite** |
-| Frames dropped (lower is better) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 % (±0.34) | 0.00 % (±0.55) | 0.00 % (±0.00) | 0.00 (0.00 to 0.00) ≈ | 0.00 (-0.76 to 0.00) ≈ | 0.00 (-1.20 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ |
+| Frames fully presented (higher is better) | 95.2 % (±3.21) | 96.8 % (±0.33) | 100 % (±0.00) | 100 % (±3.94) | 82.6 % (±0.40) | 0.98 × (0.92–0.99) **PrimeNG** | 0.95 × (0.89–0.96) **AG Grid** | 0.95 × (0.89–1.04) ≈ | 1.15 × (1.08–1.17) **Infinite** |
+| Frames presented without main-thread update (lower is better) | 4.79 % (±3.21) | 3.20 % (±0.33) | 0.00 % (±0.00) | 0.00 % (±3.58) | 17.4 % (±0.40) | 1.50 × (1.29–3.47) **PrimeNG** | +4.79 (+4.14 to +11.1) **AG Grid** | +4.79 (-3.21 to +11.1) ≈ | 0.28 × (0.23–0.64) **Infinite** |
+| Frames dropped (lower is better) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 % (±0.36) | 0.00 % (±0.00) | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ | 0.00 (-0.80 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ |
 | Main thread frame rate (rAF) (higher is better) | 60.0 fps (±0.00) | 60.0 fps (±0.00) | 60.0 fps (±0.00) | 60.0 fps (±0.00) | 60.0 fps (±0.00) | 1.00 × (1.00–1.00) ≈ | 1.00 × (1.00–1.00) ≈ | 1.00 × (1.00–1.00) ≈ | 1.00 × (1.00–1.00) ≈ |
-| p95 rAF frame interval (lower is better) | 16.7 ms (±0.05) | 16.8 ms (±0.05) | 16.7 ms (±0.05) | 16.7 ms (±0.04) | 16.8 ms (±0.05) | 0.99 × (0.99–1.01) ≈ | 1.00 × (0.99–1.01) ≈ | 1.00 × (0.99–1.01) ≈ | 0.99 × (0.99–1.01) ≈ |
+| p95 rAF frame interval (lower is better) | 16.8 ms (±0.04) | 16.8 ms (±0.05) | 16.7 ms (±0.00) | 16.8 ms (±0.05) | 16.7 ms (±0.04) | 1.00 × (1.00–1.01) ≈ | 1.01 × (1.00–1.01) ≈ | 1.00 × (0.99–1.01) ≈ | 1.01 × (1.00–1.01) ≈ |
 | Worst rAF frame interval (lower is better) | 16.8 ms (±0.00) | 16.8 ms (±0.00) | 16.8 ms (±0.00) | 16.8 ms (±0.00) | 16.8 ms (±0.00) | 1.00 × (1.00–1.00) ≈ | 1.00 × (1.00–1.00) ≈ | 1.00 × (1.00–1.00) ≈ | 1.00 × (1.00–1.00) ≈ |
 | rAF intervals > 25ms (lower is better) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ |
 | Long animation frames: total blocking (lower is better) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ |
-| Main thread: layout (lower is better) | 10.0 ms (±0.10) | 0.00 ms (±0.00) | 64.2 ms (±0.94) | 47.8 ms (±5.43) | 0.00 ms (±0.00) | +10.0 (+10.0 to +10.2) **PrimeNG** | 0.16 × (0.15–0.16) **Infinite** | 0.21 × (0.18–0.22) **Infinite** | +10.0 (+10.0 to +10.2) **NG-ZORRO** |
-| Main thread: style recalc (lower is better) | 23.0 ms (±0.46) | 0.00 ms (±0.00) | 33.9 ms (±0.42) | 14.6 ms (±0.30) | 2.68 ms (±0.05) | +23.0 (+22.2 to +23.4) **PrimeNG** | 0.68 × (0.65–0.69) **Infinite** | 1.57 × (1.51–1.63) **TanStack** | 8.57 × (8.29–8.90) **NG-ZORRO** |
-| Main thread: all tasks (lower is better) | 302 ms (±3.21) | 197 ms (±4.12) | 418 ms (±10.2) | 438 ms (±10.2) | 160 ms (±3.38) | 1.53 × (1.49–1.58) **PrimeNG** | 0.72 × (0.69–0.74) **Infinite** | 0.69 × (0.67–0.72) **Infinite** | 1.88 × (1.81–1.92) **NG-ZORRO** |
+| Main thread: layout (lower is better) | 11.0 ms (±0.35) | 0.00 ms (±0.00) | 67.5 ms (±3.24) | 48.8 ms (±1.62) | 0.00 ms (±0.00) | +11.0 (+10.4 to +11.4) **PrimeNG** | 0.16 × (0.15–0.17) **Infinite** | 0.23 × (0.21–0.24) **Infinite** | +11.0 (+10.4 to +11.4) **NG-ZORRO** |
+| Main thread: style recalc (lower is better) | 25.7 ms (±0.82) | 0.00 ms (±0.00) | 32.1 ms (±0.89) | 15.8 ms (±0.33) | 4.59 ms (±0.29) | +25.7 (+24.8 to +26.8) **PrimeNG** | 0.80 × (0.75–0.83) **Infinite** | 1.63 × (1.56–1.70) **TanStack** | 5.61 × (5.28–6.29) **NG-ZORRO** |
+| Main thread: all tasks (lower is better) | 322 ms (±10.2) | 236 ms (±6.93) | 449 ms (±21.0) | 439 ms (±8.58) | 198 ms (±8.16) | 1.36 × (1.28–1.41) **PrimeNG** | 0.72 × (0.66–0.76) **Infinite** | 0.73 × (0.70–0.77) **Infinite** | 1.62 × (1.55–1.76) **NG-ZORRO** |
 
 ## correctness-vertical - 1,000,000 rows
 
@@ -117,10 +117,10 @@ Same kind of vertical wheel gesture, faster (20000px/s). After every painted fra
 
 | Metric | Infinite median (sd) | PrimeNG median (sd) | AG Grid median (sd) | TanStack median (sd) | NG-ZORRO median (sd) | Infinite vs PrimeNG | Infinite vs AG Grid | Infinite vs TanStack | Infinite vs NG-ZORRO |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Blank samples (lower is better) | 0.00 % (±0.00) | 0.00 % (±0.00) | 3.01 % (±0.39) | 1.89 % (±0.88) | 14.8 % (±0.77) | 0.00 (0.00 to 0.00) ≈ | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** |
+| Blank samples (lower is better) | 0.00 % (±0.00) | 0.00 % (±0.00) | 1.56 % (±1.07) | 2.08 % (±0.47) | 14.9 % (±0.42) | 0.00 (0.00 to 0.00) ≈ | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** |
 | Wrong/stale samples (lower is better) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ |
-| Frames with any blank/wrong sample (lower is better) | 0.00 % (±0.00) | 0.00 % (±0.00) | 15.1 % (±1.93) | 9.46 % (±4.41) | 90.4 % (±1.50) | 0.00 (0.00 to 0.00) ≈ | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** |
-| Worst frame: correct samples (higher is better) | 100 % (±0.00) | 100 % (±0.00) | 80.0 % (±0.00) | 80.0 % (±0.00) | 0.00 % (±16.9) | 1.00 × (1.00–1.00) ≈ | 1.25 × (1.25–1.25) **Infinite** | 1.25 × (1.25–1.25) **Infinite** | +100 (+62.1 to +100) **Infinite** |
+| Frames with any blank/wrong sample (lower is better) | 0.00 % (±0.00) | 0.00 % (±0.00) | 7.79 % (±5.36) | 10.4 % (±2.35) | 89.2 % (±1.81) | 0.00 (0.00 to 0.00) ≈ | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** |
+| Worst frame: correct samples (higher is better) | 100 % (±0.00) | 100 % (±0.00) | 80.0 % (±0.00) | 80.0 % (±0.00) | 0.00 % (±17.9) | 1.00 × (1.00–1.00) ≈ | 1.25 × (1.25–1.25) **Infinite** | 1.25 × (1.25–1.25) **Infinite** | +100 (+60.0 to +100) **Infinite** |
 
 ## correctness-horizontal - 1,000,000 rows
 
@@ -139,10 +139,10 @@ Fast vertical wheel gesture (20000px/s) while recording what the compositor actu
 
 | Metric | Infinite median (sd) | PrimeNG median (sd) | AG Grid median (sd) | TanStack median (sd) | NG-ZORRO median (sd) | Infinite vs PrimeNG | Infinite vs AG Grid | Infinite vs TanStack | Infinite vs NG-ZORRO |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Captured frames with blank rows (lower is better) | 0.00 % (±0.00) | 91.9 % (±0.89) | 13.8 % (±1.49) | 20.0 % (±2.87) | 95.9 % (±0.72) | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** |
-| Blank body area (avg over frames) (lower is better) | 0.00 % (±0.00) | 78.3 % (±1.36) | 8.78 % (±0.56) | 12.0 % (±0.95) | 61.2 % (±0.91) | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** |
-| Worst frame: blank rows (lower is better) | 0.00 rows (±0.00) | 18.0 rows (±0.00) | 18.0 rows (±0.00) | 18.0 rows (±0.00) | 18.0 rows (±0.00) | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** |
-| Captured frames (higher is better) | 71.0 (±2.59) | 74.0 (±0.89) | 57.0 (±0.55) | 59.0 (±2.19) | 73.0 (±0.84) | 0.96 × (0.91–0.99) **PrimeNG** | 1.25 × (1.17–1.28) **Infinite** | 1.20 × (1.14–1.31) **Infinite** | 0.97 × (0.92–1.00) ≈ |
+| Captured frames with blank rows (lower is better) | 0.00 % (±0.00) | 85.1 % (±2.33) | 14.5 % (±0.75) | 17.5 % (±4.49) | 97.3 % (±1.12) | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** |
+| Blank body area (avg over frames) (lower is better) | 0.00 % (±0.00) | 61.1 % (±2.79) | 5.64 % (±1.24) | 9.05 % (±0.85) | 59.8 % (±1.05) | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** |
+| Worst frame: blank rows (lower is better) | 0.00 rows (±0.00) | 18.0 rows (±0.00) | 13.0 rows (±2.88) | 18.0 rows (±1.34) | 18.0 rows (±0.00) | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** |
+| Captured frames (higher is better) | 73.0 (±1.14) | 75.0 (±1.48) | 62.0 (±0.45) | 59.0 (±2.19) | 73.0 (±0.55) | 0.97 × (0.95–1.00) ≈ | 1.18 × (1.15–1.20) **Infinite** | 1.24 × (1.16–1.28) **Infinite** | 1.00 × (0.97–1.01) ≈ |
 
 ## updates-low - 1,000,000 rows
 
@@ -150,12 +150,12 @@ Live updates, low frequency. The grid shows the rows in the order of the data. 5
 
 | Metric | Infinite median (sd) | PrimeNG median (sd) | AG Grid median (sd) | TanStack median (sd) | NG-ZORRO median (sd) | Infinite vs PrimeNG | Infinite vs AG Grid | Infinite vs TanStack | Infinite vs NG-ZORRO |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Update to rows painted (median of updates) (lower is better) | 303 ms (±3.49) | 24.5 ms (±0.58) | 75.0 ms (±0.69) | 532 ms (±16.4) | 31.1 ms (±0.26) | 12.4 × (12.1–12.9) **PrimeNG** | 4.04 × (3.99–4.13) **AG Grid** | 0.57 × (0.56–0.61) **Infinite** | 9.74 × (9.60–9.95) **NG-ZORRO** |
-| Update to rows painted (worst update) (lower is better) | 405 ms (±11.3) | 32.1 ms (±0.63) | 89.5 ms (±1.35) | 748 ms (±20.3) | 35.2 ms (±0.41) | 12.6 × (12.4–13.3) **PrimeNG** | 4.52 × (4.39–4.77) **AG Grid** | 0.54 × (0.52–0.57) **Infinite** | 11.5 × (11.3–12.1) **NG-ZORRO** |
-| Update to settled (median of updates) (lower is better) | 303 ms (±3.49) | 24.5 ms (±0.58) | 75.0 ms (±0.69) | 532 ms (±16.4) | 31.1 ms (±0.26) | 12.4 × (12.1–12.9) **PrimeNG** | 4.04 × (3.99–4.13) **AG Grid** | 0.57 × (0.56–0.61) **Infinite** | 9.74 × (9.60–9.95) **NG-ZORRO** |
-| Main thread: layout (all updates) (lower is better) | 2.39 ms (±0.17) | 22.2 ms (±0.37) | 3.09 ms (±0.12) | 4.08 ms (±0.42) | 8.09 ms (±0.78) | 0.11 × (0.10–0.12) **Infinite** | 0.77 × (0.75–0.89) **Infinite** | 0.59 × (0.49–0.67) **Infinite** | 0.29 × (0.25–0.34) **Infinite** |
-| Main thread: style recalc (all updates) (lower is better) | 0.28 ms (±0.01) | 11.3 ms (±0.54) | 1.37 ms (±0.08) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.02 × (0.02–0.03) **Infinite** | 0.21 × (0.19–0.21) **Infinite** | +0.28 (+0.27 to +0.29) **TanStack** | +0.28 (+0.27 to +0.29) **NG-ZORRO** |
-| Main thread: all tasks (all updates) (lower is better) | 1614 ms (±15.3) | 212 ms (±2.55) | 537 ms (±4.19) | 2880 ms (±69.9) | 255 ms (±1.92) | 7.60 × (7.45–7.76) **PrimeNG** | 3.01 × (2.98–3.06) **AG Grid** | 0.56 × (0.54–0.58) **Infinite** | 6.34 × (6.29–6.49) **NG-ZORRO** |
+| Update to rows painted (median of updates) (lower is better) | 400 ms (±9.08) | 22.2 ms (±0.40) | 104 ms (±1.14) | 511 ms (±9.93) | 28.1 ms (±0.36) | 18.0 × (17.3–18.5) **PrimeNG** | 3.84 × (3.68–3.92) **AG Grid** | 0.78 × (0.75–0.81) **Infinite** | 14.2 × (13.6–14.5) **NG-ZORRO** |
+| Update to rows painted (worst update) (lower is better) | 508 ms (±9.74) | 30.7 ms (±0.78) | 115 ms (±0.70) | 694 ms (±10.1) | 32.0 ms (±0.34) | 16.5 × (15.9–17.1) **PrimeNG** | 4.41 × (4.25–4.47) **AG Grid** | 0.73 × (0.70–0.74) **Infinite** | 15.9 × (15.3–16.1) **NG-ZORRO** |
+| Update to settled (median of updates) (lower is better) | 400 ms (±9.08) | 22.2 ms (±0.40) | 104 ms (±1.14) | 511 ms (±9.93) | 28.1 ms (±0.36) | 18.0 × (17.3–18.5) **PrimeNG** | 3.84 × (3.68–3.92) **AG Grid** | 0.78 × (0.75–0.81) **Infinite** | 14.2 × (13.6–14.5) **NG-ZORRO** |
+| Main thread: layout (all updates) (lower is better) | 2.22 ms (±0.24) | 19.8 ms (±0.47) | 2.79 ms (±0.26) | 3.97 ms (±0.09) | 8.31 ms (±0.72) | 0.11 × (0.11–0.13) **Infinite** | 0.79 × (0.75–1.00) ≈ | 0.56 × (0.53–0.66) **Infinite** | 0.27 × (0.24–0.34) **Infinite** |
+| Main thread: style recalc (all updates) (lower is better) | 0.00 ms (±0.00) | 9.40 ms (±0.40) | 1.50 ms (±0.11) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ |
+| Main thread: all tasks (all updates) (lower is better) | 2149 ms (±45.6) | 205 ms (±1.36) | 668 ms (±5.29) | 2723 ms (±40.7) | 240 ms (±9.89) | 10.5 × (10.1–10.7) **PrimeNG** | 3.22 × (3.10–3.28) **AG Grid** | 0.79 × (0.76–0.80) **Infinite** | 8.96 × (8.33–9.25) **NG-ZORRO** |
 
 ## updates-low-sorted - 1,000,000 rows
 
@@ -163,12 +163,12 @@ Live updates, low frequency. The grid shows sorted by salary, highest first - th
 
 | Metric | Infinite median (sd) | PrimeNG median (sd) | AG Grid median (sd) | TanStack median (sd) | NG-ZORRO median (sd) | Infinite vs PrimeNG | Infinite vs AG Grid | Infinite vs TanStack | Infinite vs NG-ZORRO |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Update to rows painted (median of updates) (lower is better) | 495 ms (±8.27) | 1541 ms (±17.9) | 3566 ms (±36.8) | 4092 ms (±198) | 1250 ms (±9.59) | 0.32 × (0.32–0.33) **Infinite** | 0.14 × (0.14–0.14) **Infinite** | 0.12 × (0.11–0.12) **Infinite** | 0.40 × (0.39–0.41) **Infinite** |
-| Update to rows painted (worst update) (lower is better) | 613 ms (±45.0) | 1565 ms (±15.7) | 3649 ms (±51.7) | 4723 ms (±296) | 1264 ms (±19.7) | 0.39 × (0.38–0.44) **Infinite** | 0.17 × (0.16–0.19) **Infinite** | 0.13 × (0.13–0.15) **Infinite** | 0.49 × (0.47–0.55) **Infinite** |
-| Update to settled (median of updates) (lower is better) | 495 ms (±8.27) | 1541 ms (±17.9) | 3566 ms (±36.8) | 4092 ms (±198) | 1250 ms (±9.59) | 0.32 × (0.32–0.33) **Infinite** | 0.14 × (0.14–0.14) **Infinite** | 0.12 × (0.11–0.12) **Infinite** | 0.40 × (0.39–0.41) **Infinite** |
-| Main thread: layout (all updates) (lower is better) | 10.8 ms (±0.63) | 24.9 ms (±0.52) | 16.1 ms (±0.90) | 11.9 ms (±1.03) | 14.8 ms (±1.13) | 0.43 × (0.41–0.48) **Infinite** | 0.67 × (0.63–0.76) **Infinite** | 0.90 × (0.80–1.03) ≈ | 0.73 × (0.63–0.79) **Infinite** |
-| Main thread: style recalc (all updates) (lower is better) | 0.31 ms (±0.01) | 21.2 ms (±4.16) | 0.13 ms (±0.01) | 0.00 ms (±0.00) | 7.61 ms (±2.03) | 0.01 × (0.01–0.02) **Infinite** | 2.41 × (2.13–2.54) **AG Grid** | +0.31 (+0.29 to +0.32) **TanStack** | 0.04 × (0.03–0.04) **Infinite** |
-| Main thread: all tasks (all updates) (lower is better) | 2651 ms (±59.6) | 7896 ms (±93.3) | 18100 ms (±238) | 21982 ms (±685) | 6467 ms (±46.1) | 0.34 × (0.32–0.35) **Infinite** | 0.15 × (0.14–0.15) **Infinite** | 0.12 × (0.12–0.13) **Infinite** | 0.41 × (0.40–0.42) **Infinite** |
+| Update to rows painted (median of updates) (lower is better) | 551 ms (±19.7) | 1538 ms (±74.7) | 4086 ms (±202) | 4065 ms (±138) | 1149 ms (±22.3) | 0.36 × (0.34–0.38) **Infinite** | 0.13 × (0.13–0.14) **Infinite** | 0.14 × (0.13–0.15) **Infinite** | 0.48 × (0.46–0.51) **Infinite** |
+| Update to rows painted (worst update) (lower is better) | 695 ms (±17.0) | 1581 ms (±76.5) | 4145 ms (±156) | 4555 ms (±170) | 1186 ms (±31.6) | 0.44 × (0.40–0.46) **Infinite** | 0.17 × (0.15–0.17) **Infinite** | 0.15 × (0.14–0.16) **Infinite** | 0.59 × (0.55–0.61) **Infinite** |
+| Update to settled (median of updates) (lower is better) | 551 ms (±19.7) | 1538 ms (±74.7) | 4086 ms (±202) | 4065 ms (±138) | 1149 ms (±22.3) | 0.36 × (0.34–0.38) **Infinite** | 0.13 × (0.13–0.14) **Infinite** | 0.14 × (0.13–0.15) **Infinite** | 0.48 × (0.46–0.51) **Infinite** |
+| Main thread: layout (all updates) (lower is better) | 10.1 ms (±0.85) | 22.5 ms (±4.13) | 14.3 ms (±1.06) | 10.7 ms (±19.4) | 12.6 ms (±0.40) | 0.45 × (0.30–0.48) **Infinite** | 0.71 × (0.59–0.80) **Infinite** | 0.94 × (0.19–1.03) ≈ | 0.80 × (0.67–0.83) **Infinite** |
+| Main thread: style recalc (all updates) (lower is better) | 0.00 ms (±0.00) | 18.2 ms (±12.7) | 0.16 ms (±0.01) | 0.00 ms (±0.00) | 6.86 ms (±0.80) | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 (0.00 to 0.00) ≈ | 0.00 × (0.00–0.00) **Infinite** |
+| Main thread: all tasks (all updates) (lower is better) | 2867 ms (±82.4) | 7918 ms (±369) | 20697 ms (±941) | 22003 ms (±722) | 6060 ms (±139) | 0.36 × (0.34–0.38) **Infinite** | 0.14 × (0.13–0.15) **Infinite** | 0.13 × (0.12–0.14) **Infinite** | 0.47 × (0.46–0.50) **Infinite** |
 
 ## updates-low-filtered - 1,000,000 rows
 
@@ -176,12 +176,12 @@ Live updates, low frequency. The grid shows filtered to a salary of at least 115
 
 | Metric | Infinite median (sd) | PrimeNG median (sd) | AG Grid median (sd) | TanStack median (sd) | NG-ZORRO median (sd) | Infinite vs PrimeNG | Infinite vs AG Grid | Infinite vs TanStack | Infinite vs NG-ZORRO |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Update to rows painted (median of updates) (lower is better) | 278 ms (±3.74) | 74.0 ms (±1.14) | 265 ms (±3.82) | 1667 ms (±29.8) | 52.2 ms (±1.26) | 3.76 × (3.65–3.81) **PrimeNG** | 1.05 × (1.02–1.08) **AG Grid** | 0.17 × (0.16–0.17) **Infinite** | 5.33 × (5.07–5.40) **NG-ZORRO** |
-| Update to rows painted (worst update) (lower is better) | 363 ms (±5.55) | 110 ms (±1.10) | 301 ms (±4.83) | 1783 ms (±75.5) | 55.8 ms (±0.50) | 3.29 × (3.25–3.39) **PrimeNG** | 1.21 × (1.19–1.25) **AG Grid** | 0.20 × (0.19–0.21) **Infinite** | 6.51 × (6.40–6.69) **NG-ZORRO** |
-| Update to settled (median of updates) (lower is better) | 285 ms (±5.06) | 82.0 ms (±1.11) | 265 ms (±3.82) | 1667 ms (±29.8) | 52.2 ms (±1.26) | 3.48 × (3.38–3.56) **PrimeNG** | 1.07 × (1.05–1.11) **AG Grid** | 0.17 × (0.17–0.18) **Infinite** | 5.46 × (5.19–5.56) **NG-ZORRO** |
-| Main thread: layout (all updates) (lower is better) | 4.31 ms (±0.34) | 28.1 ms (±0.72) | 4.46 ms (±0.20) | 5.24 ms (±0.35) | 7.28 ms (±0.21) | 0.15 × (0.14–0.17) **Infinite** | 0.97 × (0.87–1.09) ≈ | 0.82 × (0.72–0.91) **Infinite** | 0.59 × (0.53–0.66) **Infinite** |
-| Main thread: style recalc (all updates) (lower is better) | 0.41 ms (±0.01) | 19.0 ms (±0.44) | 3.13 ms (±0.12) | 0.68 ms (±0.03) | 0.48 ms (±0.03) | 0.02 × (0.02–0.02) **Infinite** | 0.13 × (0.12–0.14) **Infinite** | 0.60 × (0.56–0.62) **Infinite** | 0.85 × (0.81–0.97) **Infinite** |
-| Main thread: all tasks (all updates) (lower is better) | 1485 ms (±43.9) | 506 ms (±8.66) | 1471 ms (±18.3) | 7552 ms (±103) | 474 ms (±10.1) | 2.94 × (2.86–3.13) **PrimeNG** | 1.01 × (1.00–1.08) ≈ | 0.20 × (0.19–0.21) **Infinite** | 3.14 × (3.10–3.34) **NG-ZORRO** |
+| Update to rows painted (median of updates) (lower is better) | 304 ms (±10.4) | 71.3 ms (±0.67) | 229 ms (±4.67) | 1452 ms (±26.9) | 53.8 ms (±0.71) | 4.26 × (4.16–4.50) **PrimeNG** | 1.33 × (1.28–1.41) **AG Grid** | 0.21 × (0.20–0.22) **Infinite** | 5.66 × (5.49–5.98) **NG-ZORRO** |
+| Update to rows painted (worst update) (lower is better) | 400 ms (±5.24) | 104 ms (±3.27) | 262 ms (±2.64) | 1614 ms (±31.0) | 57.3 ms (±1.19) | 3.83 × (3.64–3.97) **PrimeNG** | 1.53 × (1.50–1.56) **AG Grid** | 0.25 × (0.24–0.26) **Infinite** | 6.99 × (6.72–7.11) **NG-ZORRO** |
+| Update to settled (median of updates) (lower is better) | 318 ms (±6.50) | 78.3 ms (±1.11) | 229 ms (±4.67) | 1452 ms (±26.9) | 53.8 ms (±0.71) | 4.06 × (3.97–4.20) **PrimeNG** | 1.39 × (1.34–1.43) **AG Grid** | 0.22 × (0.21–0.23) **Infinite** | 5.92 × (5.69–6.07) **NG-ZORRO** |
+| Main thread: layout (all updates) (lower is better) | 4.14 ms (±0.12) | 24.1 ms (±0.28) | 4.32 ms (±0.24) | 5.47 ms (±0.11) | 6.89 ms (±0.64) | 0.17 × (0.17–0.18) **Infinite** | 0.96 × (0.93–1.07) ≈ | 0.76 × (0.73–0.79) **Infinite** | 0.60 × (0.50–0.64) **Infinite** |
+| Main thread: style recalc (all updates) (lower is better) | 0.27 ms (±0.01) | 17.0 ms (±0.55) | 3.11 ms (±0.11) | 0.77 ms (±0.03) | 0.58 ms (±0.04) | 0.02 × (0.01–0.02) **Infinite** | 0.09 × (0.08–0.09) **Infinite** | 0.35 × (0.32–0.36) **Infinite** | 0.47 × (0.43–0.54) **Infinite** |
+| Main thread: all tasks (all updates) (lower is better) | 1722 ms (±59.4) | 471 ms (±13.1) | 1275 ms (±17.6) | 6747 ms (±98.0) | 482 ms (±9.86) | 3.66 × (3.42–3.75) **PrimeNG** | 1.35 × (1.26–1.39) **AG Grid** | 0.26 × (0.24–0.26) **Infinite** | 3.57 × (3.34–3.70) **NG-ZORRO** |
 
 ## updates-low-grouped - 1,000,000 rows
 
@@ -189,12 +189,12 @@ Live updates, low frequency. The grid shows grouped by department (10 collapsed 
 
 | Metric | Infinite median (sd) | TanStack median (sd) | Infinite vs TanStack |
 |---|---:|---:|---:|
-| Update to rows painted (median of updates) (lower is better) | 992 ms (±6.82) | 1836 ms (±16.5) | 0.54 × (0.53–0.55) **Infinite** |
-| Update to rows painted (worst update) (lower is better) | 1194 ms (±31.8) | 2243 ms (±46.9) | 0.53 × (0.51–0.56) **Infinite** |
-| Update to settled (median of updates) (lower is better) | 992 ms (±6.82) | 1836 ms (±16.5) | 0.54 × (0.53–0.55) **Infinite** |
-| Main thread: layout (all updates) (lower is better) | 1.34 ms (±0.09) | 2.20 ms (±0.11) | 0.61 × (0.55–0.66) **Infinite** |
-| Main thread: style recalc (all updates) (lower is better) | 0.38 ms (±0.02) | 0.00 ms (±0.00) | +0.38 (+0.37 to +0.41) **TanStack** |
-| Main thread: all tasks (all updates) (lower is better) | 5133 ms (±50.1) | 9962 ms (±367) | 0.52 × (0.50–0.54) **Infinite** |
+| Update to rows painted (median of updates) (lower is better) | 844 ms (±23.2) | 1978 ms (±39.8) | 0.43 × (0.41–0.44) **Infinite** |
+| Update to rows painted (worst update) (lower is better) | 1061 ms (±31.6) | 2282 ms (±62.2) | 0.46 × (0.44–0.48) **Infinite** |
+| Update to settled (median of updates) (lower is better) | 844 ms (±23.2) | 1978 ms (±39.8) | 0.43 × (0.41–0.44) **Infinite** |
+| Main thread: layout (all updates) (lower is better) | 1.43 ms (±0.04) | 2.04 ms (±0.20) | 0.70 × (0.60–0.75) **Infinite** |
+| Main thread: style recalc (all updates) (lower is better) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.00 (0.00 to 0.00) ≈ |
+| Main thread: all tasks (all updates) (lower is better) | 4592 ms (±174) | 10430 ms (±194) | 0.44 × (0.41–0.46) **Infinite** |
 
 ## updates-high - 1,000,000 rows
 
@@ -202,15 +202,15 @@ Live updates, high frequency. The grid shows the rows in the order of the data. 
 
 | Metric | Infinite median (sd) | PrimeNG median (sd) | AG Grid median (sd) | TanStack median (sd) | NG-ZORRO median (sd) | Infinite vs PrimeNG | Infinite vs AG Grid | Infinite vs TanStack | Infinite vs NG-ZORRO |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Lag at the end: last update to painted (lower is better) | 448 ms (±20.3) | 47.2 ms (±5.09) | 113 ms (±22.7) | 708 ms (±45.8) | 44.8 ms (±15.4) | 9.50 × (8.59–11.4) **PrimeNG** | 3.95 × (3.40–5.85) **AG Grid** | 0.63 × (0.61–0.74) **Infinite** | 10.0 × (6.21–13.7) **NG-ZORRO** |
-| Update delay, p95 (lower is better) | 319 ms (±3.57) | 27.5 ms (±0.78) | 71.3 ms (±2.46) | 674 ms (±40.5) | 42.3 ms (±4.08) | 11.6 × (11.1–11.9) **PrimeNG** | 4.48 × (4.27–4.68) **AG Grid** | 0.47 × (0.45–0.52) **Infinite** | 7.55 × (6.69–8.51) **NG-ZORRO** |
-| Frames committed per second (higher is better) | 3.16 fps (±0.01) | 39.2 fps (±0.39) | 13.9 fps (±0.26) | 1.71 fps (±0.02) | 33.5 fps (±0.23) | 0.08 × (0.08–0.08) **PrimeNG** | 0.23 × (0.23–0.24) **AG Grid** | 1.85 × (1.81–1.86) **Infinite** | 0.09 × (0.09–0.10) **NG-ZORRO** |
-| Gap between frames, p95 (lower is better) | 425 ms (±5.71) | 40.4 ms (±1.93) | 96.8 ms (±4.78) | 792 ms (±49.3) | 35.2 ms (±4.68) | 10.5 × (9.92–11.2) **PrimeNG** | 4.39 × (4.14–4.65) **AG Grid** | 0.54 × (0.50–0.58) **Infinite** | 12.1 × (9.48–12.8) **NG-ZORRO** |
-| Longest gap between frames (lower is better) | 463 ms (±14.9) | 64.3 ms (±4.65) | 160 ms (±1.55) | 805 ms (±74.9) | 118 ms (±6.87) | 7.20 × (6.87–8.18) **PrimeNG** | 2.89 × (2.77–3.01) **AG Grid** | 0.58 × (0.50–0.63) **Infinite** | 3.91 × (3.59–4.25) **NG-ZORRO** |
-| Long tasks: total blocking time (lower is better) | 3504 ms (±22.1) | 0.00 ms (±0.83) | 1203 ms (±47.3) | 4246 ms (±63.5) | 90.0 ms (±18.6) | +3504 (+3485 to +3543) **PrimeNG** | 2.91 × (2.70–2.96) **AG Grid** | 0.83 × (0.82–0.85) **Infinite** | 38.9 × (36.0–62.5) **NG-ZORRO** |
-| Main thread: layout (lower is better) | 6.42 ms (±0.29) | 645 ms (±25.6) | 33.8 ms (±3.73) | 6.49 ms (±0.25) | 202 ms (±10.8) | 0.01 × (0.01–0.01) **Infinite** | 0.19 × (0.16–0.20) **Infinite** | 0.99 × (0.91–1.04) ≈ | 0.03 × (0.03–0.03) **Infinite** |
-| Main thread: style recalc (lower is better) | 0.30 ms (±0.01) | 302 ms (±5.68) | 15.4 ms (±4.12) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.00 × (0.00–0.00) **Infinite** | 0.02 × (0.01–0.02) **Infinite** | +0.30 (+0.30 to +0.31) **TanStack** | +0.30 (+0.30 to +0.31) **NG-ZORRO** |
-| Main thread: all tasks (lower is better) | 4429 ms (±20.3) | 4060 ms (±14.5) | 4092 ms (±21.7) | 4688 ms (±51.4) | 4021 ms (±15.5) | 1.09 × (1.08–1.10) **PrimeNG** | 1.08 × (1.08–1.09) **AG Grid** | 0.94 × (0.94–0.96) **Infinite** | 1.10 × (1.09–1.11) **NG-ZORRO** |
+| Lag at the end: last update to painted (lower is better) | 412 ms (±87.5) | 33.4 ms (±6.37) | 121 ms (±28.0) | 880 ms (±31.0) | 36.6 ms (±52.3) | 12.3 × (9.66–18.9) **PrimeNG** | 3.41 × (2.37–5.01) **AG Grid** | 0.47 × (0.41–0.64) **Infinite** | 11.2 × (2.66–15.8) **NG-ZORRO** |
+| Update delay, p95 (lower is better) | 397 ms (±12.1) | 24.4 ms (±3.90) | 94.4 ms (±1.84) | 586 ms (±10.8) | 50.6 ms (±6.53) | 16.3 × (12.4–18.1) **PrimeNG** | 4.21 × (4.00–4.40) **AG Grid** | 0.68 × (0.64–0.70) **Infinite** | 7.84 × (7.44–10.7) **NG-ZORRO** |
+| Frames committed per second (higher is better) | 2.52 fps (±0.08) | 46.3 fps (±1.16) | 9.78 fps (±0.06) | 1.85 fps (±0.01) | 40.6 fps (±1.44) | 0.05 × (0.05–0.06) **PrimeNG** | 0.26 × (0.25–0.27) **AG Grid** | 1.36 × (1.31–1.43) **Infinite** | 0.06 × (0.06–0.07) **NG-ZORRO** |
+| Gap between frames, p95 (lower is better) | 510 ms (±12.0) | 32.2 ms (±0.94) | 127 ms (±7.15) | 698 ms (±9.77) | 38.0 ms (±5.50) | 15.8 × (15.0–16.4) **PrimeNG** | 4.01 × (3.75–4.32) **AG Grid** | 0.73 × (0.71–0.75) **Infinite** | 13.4 × (11.6–17.0) **NG-ZORRO** |
+| Longest gap between frames (lower is better) | 523 ms (±23.3) | 55.2 ms (±15.9) | 208 ms (±3.29) | 710 ms (±10.6) | 117 ms (±8.39) | 9.48 × (5.71–10.2) **PrimeNG** | 2.52 × (2.41–2.72) **AG Grid** | 0.74 × (0.71–0.79) **Infinite** | 4.47 × (3.99–4.82) **NG-ZORRO** |
+| Long tasks: total blocking time (lower is better) | 3656 ms (±71.4) | 0.00 ms (±14.5) | 2041 ms (±16.3) | 4368 ms (±30.3) | 91.7 ms (±19.0) | +3656 (+3618 to +3773) **PrimeNG** | 1.79 × (1.77–1.85) **AG Grid** | 0.84 × (0.83–0.87) **Infinite** | 39.9 × (29.5–51.4) **NG-ZORRO** |
+| Main thread: layout (lower is better) | 5.48 ms (±0.23) | 579 ms (±23.6) | 22.0 ms (±0.40) | 6.42 ms (±0.18) | 204 ms (±8.36) | 0.01 × (0.01–0.01) **Infinite** | 0.25 × (0.23–0.26) **Infinite** | 0.85 × (0.79–0.91) **Infinite** | 0.03 × (0.02–0.03) **Infinite** |
+| Main thread: style recalc (lower is better) | 0.00 ms (±0.00) | 280 ms (±5.12) | 10.8 ms (±0.18) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ |
+| Main thread: all tasks (lower is better) | 4396 ms (±89.1) | 3985 ms (±7.12) | 4104 ms (±27.6) | 4861 ms (±28.2) | 4021 ms (±54.6) | 1.10 × (1.09–1.14) **PrimeNG** | 1.07 × (1.05–1.11) **AG Grid** | 0.90 × (0.89–0.94) **Infinite** | 1.09 × (1.06–1.13) **NG-ZORRO** |
 
 ## updates-high-sorted - 1,000,000 rows
 
@@ -218,15 +218,15 @@ Live updates, high frequency. The grid shows sorted by salary, highest first - t
 
 | Metric | Infinite median (sd) | PrimeNG median (sd) | AG Grid median (sd) | TanStack median (sd) | NG-ZORRO median (sd) | Infinite vs PrimeNG | Infinite vs AG Grid | Infinite vs TanStack | Infinite vs NG-ZORRO |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Lag at the end: last update to painted (lower is better) | 983 ms (±250) | 2517 ms (±78.1) | 7235 ms (±128) | 4297 ms (±87.9) | 2495 ms (±55.6) | 0.39 × (0.22–0.43) **Infinite** | 0.14 × (0.08–0.15) **Infinite** | 0.23 × (0.13–0.25) **Infinite** | 0.39 × (0.23–0.43) **Infinite** |
-| Update delay, p95 (lower is better) | 576 ms (±20.3) | 1579 ms (±30.8) | 3666 ms (±106) | 3917 ms (±57.4) | 1254 ms (±16.6) | 0.36 × (0.34–0.38) **Infinite** | 0.16 × (0.14–0.16) **Infinite** | 0.15 × (0.14–0.15) **Infinite** | 0.46 × (0.43–0.48) **Infinite** |
-| Frames committed per second (higher is better) | 1.78 fps (±0.03) | 0.62 fps (±0.01) | 0.18 fps (±0.00) | 0.24 fps (±0.00) | 0.77 fps (±0.01) | 2.89 × (2.83–2.95) **Infinite** | 9.97 × (9.75–10.2) **Infinite** | 7.35 × (7.26–7.56) **Infinite** | 2.30 × (2.27–2.35) **Infinite** |
-| Gap between frames, p95 (lower is better) | 706 ms (±27.2) | 1726 ms (±50.4) | 7219 ms (±96.4) | 4146 ms (±56.3) | 1398 ms (±24.2) | 0.41 × (0.39–0.43) **Infinite** | 0.10 × (0.09–0.10) **Infinite** | 0.17 × (0.16–0.18) **Infinite** | 0.51 × (0.48–0.53) **Infinite** |
-| Longest gap between frames (lower is better) | 719 ms (±54.1) | 1747 ms (±57.9) | 7404 ms (±101) | 4147 ms (±57.7) | 1428 ms (±29.1) | 0.41 × (0.40–0.47) **Infinite** | 0.10 × (0.09–0.11) **Infinite** | 0.17 × (0.17–0.20) **Infinite** | 0.50 × (0.48–0.58) **Infinite** |
-| Long tasks: total blocking time (lower is better) | 4293 ms (±206) | 6182 ms (±79.1) | 11064 ms (±128) | 8158 ms (±87.1) | 6159 ms (±55.3) | 0.69 × (0.64–0.71) **Infinite** | 0.39 × (0.35–0.40) **Infinite** | 0.53 × (0.48–0.54) **Infinite** | 0.70 × (0.64–0.71) **Infinite** |
-| Main thread: layout (lower is better) | 15.9 ms (±1.02) | 31.4 ms (±0.93) | 16.0 ms (±1.81) | 5.30 ms (±0.47) | 18.6 ms (±0.60) | 0.51 × (0.48–0.58) **Infinite** | 0.99 × (0.97–1.38) ≈ | 3.01 × (2.59–3.41) **TanStack** | 0.86 × (0.81–0.97) **Infinite** |
-| Main thread: style recalc (lower is better) | 0.33 ms (±0.03) | 18.8 ms (±0.53) | 0.05 ms (±0.00) | 0.00 ms (±0.00) | 8.74 ms (±0.27) | 0.02 × (0.02–0.02) **Infinite** | 6.07 × (5.22–6.76) **AG Grid** | +0.33 (+0.28 to +0.37) **TanStack** | 0.04 × (0.03–0.04) **Infinite** |
-| Main thread: all tasks (lower is better) | 4965 ms (±249) | 6504 ms (±79.8) | 11217 ms (±131) | 8855 ms (±346) | 6479 ms (±54.9) | 0.76 × (0.70–0.78) **Infinite** | 0.44 × (0.40–0.45) **Infinite** | 0.56 × (0.51–0.61) **Infinite** | 0.77 × (0.70–0.78) **Infinite** |
+| Lag at the end: last update to painted (lower is better) | 783 ms (±136) | 2563 ms (±261) | 8059 ms (±2069) | 7921 ms (±1585) | 2052 ms (±165) | 0.31 × (0.29–0.47) **Infinite** | 0.10 × (0.09–0.21) **Infinite** | 0.10 × (0.09–0.17) **Infinite** | 0.38 × (0.33–0.52) **Infinite** |
+| Update delay, p95 (lower is better) | 552 ms (±16.9) | 1570 ms (±70.6) | 3839 ms (±157) | 3780 ms (±101) | 1161 ms (±34.6) | 0.35 × (0.34–0.39) **Infinite** | 0.14 × (0.13–0.15) **Infinite** | 0.15 × (0.14–0.16) **Infinite** | 0.48 × (0.45–0.51) **Infinite** |
+| Frames committed per second (higher is better) | 1.68 fps (±0.05) | 0.61 fps (±0.03) | 0.16 fps (±0.03) | 0.25 fps (±0.01) | 0.83 fps (±0.02) | 2.75 × (2.47–2.77) **Infinite** | 10.6 × (9.80–14.5) **Infinite** | 6.80 × (6.30–7.16) **Infinite** | 2.03 × (1.92–2.14) **Infinite** |
+| Gap between frames, p95 (lower is better) | 701 ms (±10.7) | 1691 ms (±58.5) | 8090 ms (±337) | 4148 ms (±172) | 1305 ms (±32.4) | 0.41 × (0.41–0.44) **Infinite** | 0.09 × (0.08–0.09) **Infinite** | 0.17 × (0.16–0.18) **Infinite** | 0.54 × (0.52–0.56) **Infinite** |
+| Longest gap between frames (lower is better) | 708 ms (±9.87) | 1696 ms (±55.9) | 8287 ms (±231) | 4158 ms (±174) | 1329 ms (±33.0) | 0.42 × (0.41–0.44) **Infinite** | 0.09 × (0.08–0.09) **Infinite** | 0.17 × (0.16–0.18) **Infinite** | 0.53 × (0.52–0.55) **Infinite** |
+| Long tasks: total blocking time (lower is better) | 4196 ms (±136) | 6243 ms (±261) | 11889 ms (±2042) | 11727 ms (±1561) | 5722 ms (±164) | 0.67 × (0.66–0.75) **Infinite** | 0.35 × (0.34–0.52) **Infinite** | 0.36 × (0.34–0.50) **Infinite** | 0.73 × (0.69–0.78) **Infinite** |
+| Main thread: layout (lower is better) | 13.6 ms (±0.45) | 26.2 ms (±0.74) | 11.8 ms (±0.78) | 6.72 ms (±0.96) | 17.1 ms (±0.33) | 0.52 × (0.49–0.55) **Infinite** | 1.16 × (1.04–1.24) **AG Grid** | 2.03 × (1.98–2.97) **TanStack** | 0.80 × (0.77–0.85) **Infinite** |
+| Main thread: style recalc (lower is better) | 0.00 ms (±0.00) | 15.8 ms (±2.18) | 0.07 ms (±0.02) | 0.00 ms (±0.00) | 8.32 ms (±0.29) | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 (0.00 to 0.00) ≈ | 0.00 × (0.00–0.00) **Infinite** |
+| Main thread: all tasks (lower is better) | 4766 ms (±136) | 6545 ms (±261) | 12046 ms (±1984) | 11902 ms (±1585) | 6035 ms (±165) | 0.73 × (0.72–0.81) **Infinite** | 0.40 × (0.38–0.57) **Infinite** | 0.40 × (0.38–0.56) **Infinite** | 0.79 × (0.75–0.84) **Infinite** |
 
 ## updates-high-filtered - 1,000,000 rows
 
@@ -234,15 +234,15 @@ Live updates, high frequency. The grid shows filtered to a salary of at least 11
 
 | Metric | Infinite median (sd) | PrimeNG median (sd) | AG Grid median (sd) | TanStack median (sd) | NG-ZORRO median (sd) | Infinite vs PrimeNG | Infinite vs AG Grid | Infinite vs TanStack | Infinite vs NG-ZORRO |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Lag at the end: last update to painted (lower is better) | 380 ms (±27.0) | 126 ms (±27.1) | 410 ms (±51.4) | 1842 ms (±71.4) | 94.7 ms (±16.2) | 3.01 × (2.20–3.81) **PrimeNG** | 0.93 × (0.80–1.11) ≈ | 0.21 × (0.18–0.22) **Infinite** | 4.02 × (3.48–5.20) **NG-ZORRO** |
-| Update delay, p95 (lower is better) | 291 ms (±5.77) | 75.3 ms (±0.89) | 262 ms (±3.68) | 1578 ms (±27.1) | 49.3 ms (±1.61) | 3.87 × (3.71–3.92) **PrimeNG** | 1.11 × (1.07–1.13) **AG Grid** | 0.18 × (0.18–0.19) **Infinite** | 5.90 × (5.64–6.19) **NG-ZORRO** |
-| Frames committed per second (higher is better) | 3.44 fps (±0.02) | 12.7 fps (±0.14) | 3.42 fps (±0.04) | 0.69 fps (±0.01) | 19.5 fps (±0.08) | 0.27 × (0.26–0.27) **PrimeNG** | 1.01 × (0.99–1.02) ≈ | 5.01 × (4.96–5.12) **Infinite** | 0.18 × (0.18–0.18) **NG-ZORRO** |
-| Gap between frames, p95 (lower is better) | 390 ms (±7.77) | 88.1 ms (±3.93) | 398 ms (±5.66) | 1714 ms (±34.5) | 56.1 ms (±0.70) | 4.42 × (4.12–4.62) **PrimeNG** | 0.98 × (0.95–1.00) ≈ | 0.23 × (0.22–0.23) **Infinite** | 6.95 × (6.72–7.11) **NG-ZORRO** |
-| Longest gap between frames (lower is better) | 449 ms (±16.1) | 137 ms (±3.38) | 676 ms (±17.5) | 1726 ms (±37.5) | 94.1 ms (±2.16) | 3.27 × (3.09–3.42) **PrimeNG** | 0.66 × (0.63–0.70) **Infinite** | 0.26 × (0.25–0.27) **Infinite** | 4.77 × (4.51–4.99) **NG-ZORRO** |
-| Long tasks: total blocking time (lower is better) | 3359 ms (±26.1) | 754 ms (±31.9) | 3588 ms (±51.4) | 5582 ms (±71.7) | 76.6 ms (±3.39) | 4.46 × (4.40–4.91) **PrimeNG** | 0.94 × (0.92–0.96) **Infinite** | 0.60 × (0.59–0.61) **Infinite** | 43.8 × (41.4–46.6) **NG-ZORRO** |
-| Main thread: layout (lower is better) | 12.0 ms (±0.43) | 254 ms (±3.12) | 13.0 ms (±0.29) | 4.58 ms (±0.12) | 117 ms (±0.63) | 0.05 × (0.04–0.05) **Infinite** | 0.92 × (0.85–0.97) **Infinite** | 2.62 × (2.42–2.67) **TanStack** | 0.10 × (0.09–0.10) **Infinite** |
-| Main thread: style recalc (lower is better) | 0.87 ms (±0.03) | 127 ms (±9.15) | 5.91 ms (±0.14) | 0.57 ms (±0.03) | 1.96 ms (±0.04) | 0.01 × (0.01–0.01) **Infinite** | 0.15 × (0.14–0.15) **Infinite** | 1.52 × (1.40–1.71) **TanStack** | 0.44 × (0.41–0.46) **Infinite** |
-| Main thread: all tasks (lower is better) | 4363 ms (±27.1) | 4111 ms (±24.3) | 4391 ms (±50.9) | 5823 ms (±70.1) | 4073 ms (±16.3) | 1.06 × (1.05–1.07) **PrimeNG** | 0.99 × (0.98–1.01) ≈ | 0.75 × (0.73–0.76) **Infinite** | 1.07 × (1.06–1.08) **NG-ZORRO** |
+| Lag at the end: last update to painted (lower is better) | 404 ms (±47.5) | 109 ms (±21.9) | 267 ms (±14.4) | 1274 ms (±73.8) | 99.2 ms (±20.4) | 3.72 × (2.91–5.28) **PrimeNG** | 1.51 × (1.37–1.84) **AG Grid** | 0.32 × (0.29–0.39) **Infinite** | 4.08 × (3.61–7.13) **NG-ZORRO** |
+| Update delay, p95 (lower is better) | 305 ms (±4.19) | 68.6 ms (±1.67) | 224 ms (±2.31) | 1427 ms (±18.7) | 51.5 ms (±0.46) | 4.45 × (4.29–4.59) **PrimeNG** | 1.36 × (1.34–1.40) **AG Grid** | 0.21 × (0.21–0.22) **Infinite** | 5.93 × (5.87–6.11) **NG-ZORRO** |
+| Frames committed per second (higher is better) | 3.19 fps (±0.03) | 13.7 fps (±0.10) | 4.00 fps (±0.01) | 0.76 fps (±0.01) | 19.1 fps (±0.27) | 0.23 × (0.23–0.24) **PrimeNG** | 0.80 × (0.78–0.80) **AG Grid** | 4.19 × (4.08–4.25) **Infinite** | 0.17 × (0.16–0.17) **NG-ZORRO** |
+| Gap between frames, p95 (lower is better) | 418 ms (±7.37) | 80.6 ms (±1.62) | 308 ms (±2.51) | 1604 ms (±23.2) | 61.4 ms (±1.78) | 5.18 × (5.02–5.34) **PrimeNG** | 1.35 × (1.32–1.38) **AG Grid** | 0.26 × (0.25–0.27) **Infinite** | 6.80 × (6.62–7.16) **NG-ZORRO** |
+| Longest gap between frames (lower is better) | 427 ms (±5.24) | 123 ms (±1.73) | 589 ms (±5.13) | 1628 ms (±26.2) | 81.3 ms (±0.83) | 3.48 × (3.39–3.55) **PrimeNG** | 0.72 × (0.71–0.74) **Infinite** | 0.26 × (0.26–0.27) **Infinite** | 5.24 × (5.17–5.35) **NG-ZORRO** |
+| Long tasks: total blocking time (lower is better) | 3466 ms (±46.7) | 569 ms (±22.5) | 3345 ms (±14.4) | 5018 ms (±78.7) | 66.8 ms (±15.8) | 6.10 × (5.85–6.52) **PrimeNG** | 1.04 × (1.03–1.06) **AG Grid** | 0.69 × (0.68–0.71) **Infinite** | 51.9 × (38.2–65.1) **NG-ZORRO** |
+| Main thread: layout (lower is better) | 11.0 ms (±0.42) | 225 ms (±2.26) | 13.5 ms (±0.57) | 4.09 ms (±0.18) | 98.3 ms (±3.80) | 0.05 × (0.05–0.05) **Infinite** | 0.82 × (0.75–0.85) **Infinite** | 2.69 × (2.51–2.87) **TanStack** | 0.11 × (0.10–0.12) **Infinite** |
+| Main thread: style recalc (lower is better) | 0.83 ms (±0.01) | 118 ms (±1.82) | 6.56 ms (±0.11) | 0.43 ms (±0.01) | 2.26 ms (±0.14) | 0.01 × (0.01–0.01) **Infinite** | 0.13 × (0.12–0.13) **Infinite** | 1.91 × (1.88–2.02) **TanStack** | 0.37 × (0.34–0.40) **Infinite** |
+| Main thread: all tasks (lower is better) | 4387 ms (±47.5) | 4102 ms (±20.3) | 4250 ms (±14.6) | 5255 ms (±77.9) | 4078 ms (±20.3) | 1.07 × (1.06–1.09) **PrimeNG** | 1.03 × (1.02–1.05) **AG Grid** | 0.83 × (0.82–0.86) **Infinite** | 1.08 × (1.07–1.10) **NG-ZORRO** |
 
 ## updates-high-grouped - 1,000,000 rows
 
@@ -250,12 +250,12 @@ Live updates, high frequency. The grid shows grouped by department (10 collapsed
 
 | Metric | Infinite median (sd) | TanStack median (sd) | Infinite vs TanStack |
 |---|---:|---:|---:|
-| Lag at the end: last update to painted (lower is better) | 1332 ms (±46.8) | 3570 ms (±83.1) | 0.37 × (0.35–0.38) **Infinite** |
-| Update delay, p95 (lower is better) | 1008 ms (±10.7) | 1812 ms (±48.1) | 0.56 × (0.52–0.56) **Infinite** |
-| Frames committed per second (higher is better) | 0.94 fps (±0.01) | 0.53 fps (±0.01) | 1.78 × (1.75–1.81) **Infinite** |
-| Gap between frames, p95 (lower is better) | 1146 ms (±16.4) | 2012 ms (±53.0) | 0.57 × (0.55–0.58) **Infinite** |
-| Longest gap between frames (lower is better) | 1163 ms (±17.5) | 2034 ms (±63.3) | 0.57 × (0.54–0.59) **Infinite** |
-| Long tasks: total blocking time (lower is better) | 4973 ms (±46.7) | 7331 ms (±82.9) | 0.68 × (0.67–0.69) **Infinite** |
-| Main thread: layout (lower is better) | 1.27 ms (±0.07) | 1.64 ms (±0.07) | 0.78 × (0.73–0.85) **Infinite** |
-| Main thread: style recalc (lower is better) | 0.25 ms (±0.01) | 0.00 ms (±0.00) | +0.25 (+0.24 to +0.26) **TanStack** |
-| Main thread: all tasks (lower is better) | 5313 ms (±46.9) | 7551 ms (±92.3) | 0.70 × (0.69–0.71) **Infinite** |
+| Lag at the end: last update to painted (lower is better) | 1352 ms (±48.8) | 3582 ms (±824) | 0.38 × (0.35–0.73) **Infinite** |
+| Update delay, p95 (lower is better) | 818 ms (±18.1) | 1883 ms (±40.9) | 0.43 × (0.42–0.45) **Infinite** |
+| Frames committed per second (higher is better) | 1.13 fps (±0.01) | 0.52 fps (±0.01) | 2.18 × (2.10–2.20) **Infinite** |
+| Gap between frames, p95 (lower is better) | 1029 ms (±12.6) | 2049 ms (±48.0) | 0.50 × (0.48–0.52) **Infinite** |
+| Longest gap between frames (lower is better) | 1041 ms (±17.8) | 2077 ms (±52.8) | 0.50 × (0.48–0.52) **Infinite** |
+| Long tasks: total blocking time (lower is better) | 4962 ms (±43.7) | 7345 ms (±801) | 0.68 × (0.65–0.87) **Infinite** |
+| Main thread: layout (lower is better) | 1.55 ms (±0.04) | 1.54 ms (±0.11) | 1.01 × (0.97–1.18) ≈ |
+| Main thread: style recalc (lower is better) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.00 (0.00 to 0.00) ≈ |
+| Main thread: all tasks (lower is better) | 5342 ms (±48.4) | 7563 ms (±824) | 0.71 × (0.68–0.92) **Infinite** |
