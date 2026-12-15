@@ -489,27 +489,48 @@ const mountScenario: Scenario = {
   },
 };
 
+/**
+ * The grids whose headers can't go back to the unsorted rows: the clicks on
+ * a header of PrimeNG Table go on reversing the order (see the README). They
+ * get the first two clicks of the sort scenarios, and have no "unsort"
+ * metrics.
+ */
+const NO_UNSORT_GRIDS: GridName[] = ['primeng'];
+
+/** the three clicks of the sort scenarios, in order */
+const SORT_CLICKS = [
+  { name: 'asc', dir: 1 },
+  { name: 'desc', dir: -1 },
+  { name: 'unsort', dir: 0 },
+] as const;
+
 function sortScenario(field: 'code' | 'salary', kind: string): Scenario {
   return {
     id: `sort-${kind}`,
     description:
-      `Click the "${field}" column header (${kind} column, unique-ish values) - first click sorts ascending (cold), second click descending. ` +
-      'Measured from pointerdown to the end of the first frame committed with all visible rows sorted (and each row consistent: its cells belong to the same data row).',
+      `Click the "${field}" column header (${kind} column, unique-ish values) three times - the first click sorts ascending (cold), the second one descending, and the third one removes the sort. ` +
+      'Measured from pointerdown to the end of the first frame committed with all visible rows sorted - or, for the third click, back in the order of the data (and each row consistent: its cells belong to the same data row).' +
+      ' PrimeNG Table has no unsorted state: its headers go on reversing the order, so it only gets the first two clicks.',
     metrics: [
       ms('ascVisibleMs', 'Ascending: click to sorted rows painted'),
       ms('ascSettledMs', 'Ascending: click to settled'),
       ms('descVisibleMs', 'Descending: click to sorted rows painted'),
       ms('descSettledMs', 'Descending: click to settled'),
+      ms('unsortVisibleMs', 'Unsort: click to unsorted rows painted'),
+      ms('unsortSettledMs', 'Unsort: click to settled'),
       ms('ascTaskMs', 'Ascending: main thread, all tasks'),
       ms('descTaskMs', 'Descending: main thread, all tasks'),
+      ms('unsortTaskMs', 'Unsort: main thread, all tasks'),
     ],
     async run(ctx) {
       const { page, cdp } = ctx;
       await mountAndSettle(ctx);
       const res: Record<string, number> = {};
 
-      for (const dir of [1, -1] as const) {
-        const name = dir === 1 ? 'asc' : 'desc';
+      for (const { name, dir } of SORT_CLICKS) {
+        if (dir === 0 && NO_UNSORT_GRIDS.includes(ctx.grid)) {
+          continue;
+        }
         const label = `sort-${name}`;
         const expected = await page.evaluate(
           ([field, dir]) =>

@@ -74,7 +74,7 @@ The JS heap and the ArrayBuffers the grid adds while it mounts, plus all of the 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="results/latest/charts/sort-1m-dark.svg">
-  <img src="results/latest/charts/sort-1m-light.svg" width="760" alt="Sorting 1,000,000 rows: click to sorted rows painted (lower is better). String column, ascending: Infinite Table 1,629 ms, PrimeNG Table 1,508 ms, AG Grid 3,357 ms, TanStack Table 4,175 ms, NG-ZORRO Table 1,426 ms; String column, descending: Infinite Table 611 ms, PrimeNG Table 277 ms, AG Grid 3,336 ms, TanStack Table 4,131 ms, NG-ZORRO Table 1,463 ms; Number column, ascending: Infinite Table 531 ms, PrimeNG Table 1,270 ms, AG Grid 2,809 ms, TanStack Table 3,330 ms, NG-ZORRO Table 803 ms; Number column, descending: Infinite Table 515 ms, PrimeNG Table 435 ms, AG Grid 2,897 ms, TanStack Table 3,227 ms, NG-ZORRO Table 812 ms.">
+  <img src="results/latest/charts/sort-1m-light.svg" width="760" alt="Sorting 1,000,000 rows: click to rows painted (lower is better). String column, ascending: Infinite Table 1,629 ms, PrimeNG Table 1,508 ms, AG Grid 3,357 ms, TanStack Table 4,175 ms, NG-ZORRO Table 1,426 ms; String column, descending: Infinite Table 611 ms, PrimeNG Table 277 ms, AG Grid 3,336 ms, TanStack Table 4,131 ms, NG-ZORRO Table 1,463 ms; Number column, ascending: Infinite Table 531 ms, PrimeNG Table 1,270 ms, AG Grid 2,809 ms, TanStack Table 3,330 ms, NG-ZORRO Table 803 ms; Number column, descending: Infinite Table 515 ms, PrimeNG Table 435 ms, AG Grid 2,897 ms, TanStack Table 3,227 ms, NG-ZORRO Table 812 ms.">
 </picture>
 
 The string column is lowercase a-z text, sorted in an `en-US` browser. The grids do not compare strings the same way - see [String sorting](#string-sorting). NG-ZORRO Table sorts with the compare function the page gives each column, as in its documentation - see [NG-ZORRO Table](#ng-zorro-table-the-virtual-scroll-and-the-pages-comparators).
@@ -166,48 +166,95 @@ Every metric of every scenario, with standard deviations and confidence interval
 
 Every set of versions measured so far, newest first, with a row for each grid. All the values are times in ms, except memory, in MB - lower is better. Memory is the JS heap + ArrayBuffers + WebAssembly memory - for the older runs, which measured only the JS heap, it is the JS heap. Runs measured on different machines can't be compared in absolute terms (hosted runners don't all have the same CPU) - compare how the grids relate within a run. The branch of a run has the code, the lockfile and the full results of that run.
 
-| Run | Grid | Mount 1M | Sort string 1M | Sort number 1M | Memory 1M | Vertical scroll work 1M | Horizontal scroll work 1M | Update sorted 1M | Feed lag sorted 1M |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2026-12-10<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V74 80-Core Processor × 4<br>[branch](https://github.com/infinite-table/angular-datagrid-performance-comparison/tree/versions/infinite-12.1.0_primeng-21.1.10_ag-grid-37.0.0_tanstack-9.3.2_ng-zorro-22.2.1) | Infinite Table 12.1.0 | 503 | 1,629 | 531 | 90.7 | 1,588 | 302 | 495 | 983 |
-|  | PrimeNG Table 21.1.10 | 92.4 | 1,508 | 1,270 | 2.16 | 1,399 | 197 | 1,541 | 2,517 |
-|  | AG Grid 37.0.0 | 627 | 3,357 | 2,809 | 201 | 1,375 | 418 | 3,566 | 7,235 |
-|  | TanStack Table 9.3.2 | 722 | 4,175 | 3,330 | 304 | 1,028 | 438 | 4,092 | 4,297 |
-|  | NG-ZORRO Table 22.2.1 | 91.9 | 1,426 | 803 | 14.2 | 1,479 | 160 | 1,250 | 2,495 |
-| 2026-12-10<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/angular-datagrid-performance-comparison/tree/versions/infinite-12.0.0_primeng-21.1.10_ag-grid-37.0.0_tanstack-9.3.2_ng-zorro-22.2.1) | Infinite Table 12.0.0 | 508 | 1,479 | 556 | 90.6 | 1,395 | 312 | 552 | 1,082 |
-|  | PrimeNG Table 21.1.10 | 80.3 | 1,409 | 1,190 | 2.17 | 1,244 | 204 | 1,467 | 2,324 |
-|  | AG Grid 37.0.0 | 597 | 3,493 | 3,332 | 201 | 1,225 | 408 | 3,908 | 8,010 |
-|  | TanStack Table 9.3.2 | 648 | 4,156 | 3,667 | 304 | 932 | 412 | 3,922 | 8,140 |
-|  | NG-ZORRO Table 22.2.1 | 84.4 | 1,155 | 943 | 14.2 | 1,257 | 172 | 1,133 | 2,087 |
-| 2026-12-08<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 7763 64-Core Processor × 4<br>[branch](https://github.com/infinite-table/angular-datagrid-performance-comparison/tree/versions/infinite-12.0.0_primeng-21.1.10_ag-grid-36.3.0_tanstack-9.3.2_ng-zorro-22.2.1) | Infinite Table 12.0.0 | 639 | 2,025 | 665 | 90.6 | 1,909 | 444 | 674 | 1,255 |
-|  | PrimeNG Table 21.1.10 | 123 | 1,765 | 1,348 | 2.15 | 1,742 | 304 | 1,769 | 3,584 |
-|  | AG Grid 36.3.0 | 964 | 3,832 | 3,000 | 212 | 1,999 | 584 | 4,062 | 4,773 |
-|  | TanStack Table 9.3.2 | 871 | 4,739 | 3,725 | 288 | 1,456 | 588 | 5,030 | 6,365 |
-|  | NG-ZORRO Table 22.2.1 | 125 | 1,700 | 915 | 14.2 | 1,852 | 247 | 1,402 | 2,176 |
-| 2026-12-03<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/angular-datagrid-performance-comparison/tree/versions/infinite-11.1.0_primeng-21.1.10_ag-grid-36.3.0_tanstack-9.3.2_ng-zorro-22.2.1) | Infinite Table 11.1.0 | 555 | 1,365 | 543 | 90.7 | 1,513 | 323 | 564 | 1,187 |
-|  | PrimeNG Table 21.1.10 | 86.6 | 1,345 | 1,109 | 2.15 | 1,313 | 228 | 1,519 | 2,062 |
-|  | AG Grid 36.3.0 | 779 | 3,344 | 3,102 | 212 | 1,519 | 430 | 4,166 | 8,157 |
-|  | TanStack Table 9.3.2 | 646 | 3,962 | 3,186 | 288 | 1,000 | 450 | 4,114 | 7,168 |
-|  | NG-ZORRO Table 22.2.1 | 88.1 | 1,151 | 874 | 14.2 | 1,426 | 182 | 1,140 | 1,916 |
-| 2026-12-02<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz × 4<br>[branch](https://github.com/infinite-table/angular-datagrid-performance-comparison/tree/versions/infinite-11.0.3_primeng-21.1.10_ag-grid-36.3.0_tanstack-9.3.2_ng-zorro-22.2.1) | Infinite Table 11.0.3 | 612 | 1,848 | 613 | 90.7 | 1,809 | 343 | 549 | 1,234 |
-|  | PrimeNG Table 21.1.10 | 115 | 1,550 | 1,554 | 2.15 | 1,631 | 251 | 1,818 | 2,307 |
-|  | AG Grid 36.3.0 | 975 | 3,419 | 3,535 | 212 | 1,753 | 453 | 4,388 | 5,645 |
-|  | TanStack Table 9.3.2 | 908 | 4,466 | 3,905 | 288 | 1,255 | 493 | 4,433 | 6,025 |
-|  | NG-ZORRO Table 22.2.1 | 112 | 1,487 | 1,012 | 14.2 | 1,627 | 191 | 1,486 | 2,548 |
-| 2026-12-01<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/angular-datagrid-performance-comparison/tree/versions/infinite-11.0.2_primeng-21.1.10_ag-grid-36.3.0_tanstack-9.3.2_ng-zorro-22.2.1) | Infinite Table 11.0.2 | 525 | 1,434 | 519 | 90.7 | 1,302 | 261 | 530 | 946 |
-|  | PrimeNG Table 21.1.10 | 83.4 | 1,381 | 1,074 | 2.15 | 1,147 | 187 | 1,443 | 2,411 |
-|  | AG Grid 36.3.0 | 777 | 3,319 | 3,018 | 212 | 1,289 | 363 | 3,988 | 7,784 |
-|  | TanStack Table 9.3.2 | 653 | 3,957 | 3,188 | 288 | 880 | 364 | 3,667 | 7,570 |
-|  | NG-ZORRO Table 22.2.1 | 84.3 | 1,171 | 881 | 14.2 | 1,200 | 148 | 1,115 | 1,914 |
-| 2026-11-27<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/angular-datagrid-performance-comparison/tree/versions/infinite-11.0.1_primeng-21.1.10_ag-grid-36.3.0_tanstack-9.3.2_ng-zorro-22.2.1) | Infinite Table 11.0.1 | 538 | 1,516 | 562 | 90.7 | 1,420 | 288 | 548 | 930 |
-|  | PrimeNG Table 21.1.10 | 88.3 | 1,455 | 1,148 | 2.15 | 1,295 | 200 | 1,501 | 1,899 |
-|  | AG Grid 36.3.0 | 805 | 3,522 | 3,213 | 212 | 1,418 | 379 | 4,149 | 7,604 |
-|  | TanStack Table 9.3.2 | 673 | 4,137 | 3,232 | 288 | 972 | 365 | 4,069 | 7,481 |
-|  | NG-ZORRO Table 22.2.1 | 89.6 | 1,219 | 868 | 14.2 | 1,313 | 166 | 1,130 | 1,834 |
-| 2026-11-26<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 7763 64-Core Processor × 4<br>[branch](https://github.com/infinite-table/angular-datagrid-performance-comparison/tree/versions/infinite-11.0.0_primeng-21.1.10_ag-grid-36.3.0_tanstack-9.3.2_ng-zorro-22.2.1) | Infinite Table 11.0.0 | 589 | 1,773 | 656 | 90.6 | 1,897 | 374 | 586 | 865 |
-|  | PrimeNG Table 21.1.10 | 125 | 1,591 | 1,339 | 2.15 | 1,704 | 257 | 1,654 | 2,888 |
-|  | AG Grid 36.3.0 | 948 | 3,465 | 2,959 | 212 | 1,871 | 491 | 3,739 | 7,555 |
-|  | TanStack Table 9.3.2 | 866 | 4,280 | 3,565 | 288 | 1,297 | 528 | 4,191 | 4,978 |
-|  | NG-ZORRO Table 22.2.1 | 119 | 1,407 | 903 | 14.2 | 1,702 | 198 | 1,338 | 1,546 |
+| Run | Grid | Mount 1M | Memory 1M | Vertical scroll work 1M | Horizontal scroll work 1M | Update sorted 1M | Feed lag sorted 1M |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 2026-12-10<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V74 80-Core Processor × 4<br>[branch](https://github.com/infinite-table/angular-datagrid-performance-comparison/tree/versions/infinite-12.1.0_primeng-21.1.10_ag-grid-37.0.0_tanstack-9.3.2_ng-zorro-22.2.1) | Infinite Table 12.1.0 | 503 | 90.7 | 1,588 | 302 | 495 | 983 |
+|  | PrimeNG Table 21.1.10 | 92.4 | 2.16 | 1,399 | 197 | 1,541 | 2,517 |
+|  | AG Grid 37.0.0 | 627 | 201 | 1,375 | 418 | 3,566 | 7,235 |
+|  | TanStack Table 9.3.2 | 722 | 304 | 1,028 | 438 | 4,092 | 4,297 |
+|  | NG-ZORRO Table 22.2.1 | 91.9 | 14.2 | 1,479 | 160 | 1,250 | 2,495 |
+| 2026-12-10<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/angular-datagrid-performance-comparison/tree/versions/infinite-12.0.0_primeng-21.1.10_ag-grid-37.0.0_tanstack-9.3.2_ng-zorro-22.2.1) | Infinite Table 12.0.0 | 508 | 90.6 | 1,395 | 312 | 552 | 1,082 |
+|  | PrimeNG Table 21.1.10 | 80.3 | 2.17 | 1,244 | 204 | 1,467 | 2,324 |
+|  | AG Grid 37.0.0 | 597 | 201 | 1,225 | 408 | 3,908 | 8,010 |
+|  | TanStack Table 9.3.2 | 648 | 304 | 932 | 412 | 3,922 | 8,140 |
+|  | NG-ZORRO Table 22.2.1 | 84.4 | 14.2 | 1,257 | 172 | 1,133 | 2,087 |
+| 2026-12-08<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 7763 64-Core Processor × 4<br>[branch](https://github.com/infinite-table/angular-datagrid-performance-comparison/tree/versions/infinite-12.0.0_primeng-21.1.10_ag-grid-36.3.0_tanstack-9.3.2_ng-zorro-22.2.1) | Infinite Table 12.0.0 | 639 | 90.6 | 1,909 | 444 | 674 | 1,255 |
+|  | PrimeNG Table 21.1.10 | 123 | 2.15 | 1,742 | 304 | 1,769 | 3,584 |
+|  | AG Grid 36.3.0 | 964 | 212 | 1,999 | 584 | 4,062 | 4,773 |
+|  | TanStack Table 9.3.2 | 871 | 288 | 1,456 | 588 | 5,030 | 6,365 |
+|  | NG-ZORRO Table 22.2.1 | 125 | 14.2 | 1,852 | 247 | 1,402 | 2,176 |
+| 2026-12-03<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/angular-datagrid-performance-comparison/tree/versions/infinite-11.1.0_primeng-21.1.10_ag-grid-36.3.0_tanstack-9.3.2_ng-zorro-22.2.1) | Infinite Table 11.1.0 | 555 | 90.7 | 1,513 | 323 | 564 | 1,187 |
+|  | PrimeNG Table 21.1.10 | 86.6 | 2.15 | 1,313 | 228 | 1,519 | 2,062 |
+|  | AG Grid 36.3.0 | 779 | 212 | 1,519 | 430 | 4,166 | 8,157 |
+|  | TanStack Table 9.3.2 | 646 | 288 | 1,000 | 450 | 4,114 | 7,168 |
+|  | NG-ZORRO Table 22.2.1 | 88.1 | 14.2 | 1,426 | 182 | 1,140 | 1,916 |
+| 2026-12-02<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz × 4<br>[branch](https://github.com/infinite-table/angular-datagrid-performance-comparison/tree/versions/infinite-11.0.3_primeng-21.1.10_ag-grid-36.3.0_tanstack-9.3.2_ng-zorro-22.2.1) | Infinite Table 11.0.3 | 612 | 90.7 | 1,809 | 343 | 549 | 1,234 |
+|  | PrimeNG Table 21.1.10 | 115 | 2.15 | 1,631 | 251 | 1,818 | 2,307 |
+|  | AG Grid 36.3.0 | 975 | 212 | 1,753 | 453 | 4,388 | 5,645 |
+|  | TanStack Table 9.3.2 | 908 | 288 | 1,255 | 493 | 4,433 | 6,025 |
+|  | NG-ZORRO Table 22.2.1 | 112 | 14.2 | 1,627 | 191 | 1,486 | 2,548 |
+| 2026-12-01<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/angular-datagrid-performance-comparison/tree/versions/infinite-11.0.2_primeng-21.1.10_ag-grid-36.3.0_tanstack-9.3.2_ng-zorro-22.2.1) | Infinite Table 11.0.2 | 525 | 90.7 | 1,302 | 261 | 530 | 946 |
+|  | PrimeNG Table 21.1.10 | 83.4 | 2.15 | 1,147 | 187 | 1,443 | 2,411 |
+|  | AG Grid 36.3.0 | 777 | 212 | 1,289 | 363 | 3,988 | 7,784 |
+|  | TanStack Table 9.3.2 | 653 | 288 | 880 | 364 | 3,667 | 7,570 |
+|  | NG-ZORRO Table 22.2.1 | 84.3 | 14.2 | 1,200 | 148 | 1,115 | 1,914 |
+| 2026-11-27<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/angular-datagrid-performance-comparison/tree/versions/infinite-11.0.1_primeng-21.1.10_ag-grid-36.3.0_tanstack-9.3.2_ng-zorro-22.2.1) | Infinite Table 11.0.1 | 538 | 90.7 | 1,420 | 288 | 548 | 930 |
+|  | PrimeNG Table 21.1.10 | 88.3 | 2.15 | 1,295 | 200 | 1,501 | 1,899 |
+|  | AG Grid 36.3.0 | 805 | 212 | 1,418 | 379 | 4,149 | 7,604 |
+|  | TanStack Table 9.3.2 | 673 | 288 | 972 | 365 | 4,069 | 7,481 |
+|  | NG-ZORRO Table 22.2.1 | 89.6 | 14.2 | 1,313 | 166 | 1,130 | 1,834 |
+| 2026-11-26<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 7763 64-Core Processor × 4<br>[branch](https://github.com/infinite-table/angular-datagrid-performance-comparison/tree/versions/infinite-11.0.0_primeng-21.1.10_ag-grid-36.3.0_tanstack-9.3.2_ng-zorro-22.2.1) | Infinite Table 11.0.0 | 589 | 90.6 | 1,897 | 374 | 586 | 865 |
+|  | PrimeNG Table 21.1.10 | 125 | 2.15 | 1,704 | 257 | 1,654 | 2,888 |
+|  | AG Grid 36.3.0 | 948 | 212 | 1,871 | 491 | 3,739 | 7,555 |
+|  | TanStack Table 9.3.2 | 866 | 288 | 1,297 | 528 | 4,191 | 4,978 |
+|  | NG-ZORRO Table 22.2.1 | 119 | 14.2 | 1,702 | 198 | 1,338 | 1,546 |
+
+### Sorting 1M rows
+
+The same runs: the three clicks on the header of a string column and of a number column - ascending (the first, cold sort), descending, and back to unsorted - from the click to the rows painted, in ms. PrimeNG Table has no unsorted state: the clicks on its headers go on reversing the order. The older runs did not measure the third click.
+
+| Run | Grid | String asc | String desc | String unsort | Number asc | Number desc | Number unsort |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 2026-12-10<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V74 80-Core Processor × 4<br>[branch](https://github.com/infinite-table/angular-datagrid-performance-comparison/tree/versions/infinite-12.1.0_primeng-21.1.10_ag-grid-37.0.0_tanstack-9.3.2_ng-zorro-22.2.1) | Infinite Table 12.1.0 | 1,629 | 611 | – | 531 | 515 | – |
+|  | PrimeNG Table 21.1.10 | 1,508 | 277 | – | 1,270 | 435 | – |
+|  | AG Grid 37.0.0 | 3,357 | 3,336 | – | 2,809 | 2,897 | – |
+|  | TanStack Table 9.3.2 | 4,175 | 4,131 | – | 3,330 | 3,227 | – |
+|  | NG-ZORRO Table 22.2.1 | 1,426 | 1,463 | – | 803 | 812 | – |
+| 2026-12-10<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/angular-datagrid-performance-comparison/tree/versions/infinite-12.0.0_primeng-21.1.10_ag-grid-37.0.0_tanstack-9.3.2_ng-zorro-22.2.1) | Infinite Table 12.0.0 | 1,479 | 1,518 | – | 556 | 552 | – |
+|  | PrimeNG Table 21.1.10 | 1,409 | 280 | – | 1,190 | 443 | – |
+|  | AG Grid 37.0.0 | 3,493 | 3,452 | – | 3,332 | 3,479 | – |
+|  | TanStack Table 9.3.2 | 4,156 | 4,082 | – | 3,667 | 3,612 | – |
+|  | NG-ZORRO Table 22.2.1 | 1,155 | 1,244 | – | 943 | 954 | – |
+| 2026-12-08<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 7763 64-Core Processor × 4<br>[branch](https://github.com/infinite-table/angular-datagrid-performance-comparison/tree/versions/infinite-12.0.0_primeng-21.1.10_ag-grid-36.3.0_tanstack-9.3.2_ng-zorro-22.2.1) | Infinite Table 12.0.0 | 2,025 | 2,089 | – | 665 | 719 | – |
+|  | PrimeNG Table 21.1.10 | 1,765 | 368 | – | 1,348 | 496 | – |
+|  | AG Grid 36.3.0 | 3,832 | 3,764 | – | 3,000 | 3,105 | – |
+|  | TanStack Table 9.3.2 | 4,739 | 4,526 | – | 3,725 | 3,353 | – |
+|  | NG-ZORRO Table 22.2.1 | 1,700 | 1,672 | – | 915 | 930 | – |
+| 2026-12-03<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/angular-datagrid-performance-comparison/tree/versions/infinite-11.1.0_primeng-21.1.10_ag-grid-36.3.0_tanstack-9.3.2_ng-zorro-22.2.1) | Infinite Table 11.1.0 | 1,365 | 1,453 | – | 543 | 540 | – |
+|  | PrimeNG Table 21.1.10 | 1,345 | 278 | – | 1,109 | 436 | – |
+|  | AG Grid 36.3.0 | 3,344 | 3,240 | – | 3,102 | 3,297 | – |
+|  | TanStack Table 9.3.2 | 3,962 | 3,835 | – | 3,186 | 3,126 | – |
+|  | NG-ZORRO Table 22.2.1 | 1,151 | 1,200 | – | 874 | 893 | – |
+| 2026-12-02<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz × 4<br>[branch](https://github.com/infinite-table/angular-datagrid-performance-comparison/tree/versions/infinite-11.0.3_primeng-21.1.10_ag-grid-36.3.0_tanstack-9.3.2_ng-zorro-22.2.1) | Infinite Table 11.0.3 | 1,848 | 1,903 | – | 613 | 649 | – |
+|  | PrimeNG Table 21.1.10 | 1,550 | 267 | – | 1,554 | 477 | – |
+|  | AG Grid 36.3.0 | 3,419 | 3,397 | – | 3,535 | 3,621 | – |
+|  | TanStack Table 9.3.2 | 4,466 | 4,422 | – | 3,905 | 3,620 | – |
+|  | NG-ZORRO Table 22.2.1 | 1,487 | 1,497 | – | 1,012 | 1,040 | – |
+| 2026-12-01<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/angular-datagrid-performance-comparison/tree/versions/infinite-11.0.2_primeng-21.1.10_ag-grid-36.3.0_tanstack-9.3.2_ng-zorro-22.2.1) | Infinite Table 11.0.2 | 1,434 | 1,481 | – | 519 | 536 | – |
+|  | PrimeNG Table 21.1.10 | 1,381 | 282 | – | 1,074 | 438 | – |
+|  | AG Grid 36.3.0 | 3,319 | 3,333 | – | 3,018 | 3,071 | – |
+|  | TanStack Table 9.3.2 | 3,957 | 3,896 | – | 3,188 | 2,998 | – |
+|  | NG-ZORRO Table 22.2.1 | 1,171 | 1,178 | – | 881 | 898 | – |
+| 2026-11-27<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/angular-datagrid-performance-comparison/tree/versions/infinite-11.0.1_primeng-21.1.10_ag-grid-36.3.0_tanstack-9.3.2_ng-zorro-22.2.1) | Infinite Table 11.0.1 | 1,516 | 1,605 | – | 562 | 519 | – |
+|  | PrimeNG Table 21.1.10 | 1,455 | 289 | – | 1,148 | 443 | – |
+|  | AG Grid 36.3.0 | 3,522 | 3,586 | – | 3,213 | 3,291 | – |
+|  | TanStack Table 9.3.2 | 4,137 | 4,041 | – | 3,232 | 3,135 | – |
+|  | NG-ZORRO Table 22.2.1 | 1,219 | 1,240 | – | 868 | 901 | – |
+| 2026-11-26<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 7763 64-Core Processor × 4<br>[branch](https://github.com/infinite-table/angular-datagrid-performance-comparison/tree/versions/infinite-11.0.0_primeng-21.1.10_ag-grid-36.3.0_tanstack-9.3.2_ng-zorro-22.2.1) | Infinite Table 11.0.0 | 1,773 | 1,817 | – | 656 | 642 | – |
+|  | PrimeNG Table 21.1.10 | 1,591 | 348 | – | 1,339 | 503 | – |
+|  | AG Grid 36.3.0 | 3,465 | 3,460 | – | 2,959 | 3,021 | – |
+|  | TanStack Table 9.3.2 | 4,280 | 4,108 | – | 3,565 | 3,290 | – |
+|  | NG-ZORRO Table 22.2.1 | 1,407 | 1,424 | – | 903 | 925 | – |
 
 <!-- results:end -->
 
@@ -408,6 +455,14 @@ copy of them - one more copy of the array per update, which takes a few
 milliseconds next to the sorting. In the other views the table gets the
 page's array, as in the other grids.
 
+**It has no unsorted state.** The first click on a header sorts ascending, the
+second one descending, and the next ones go on reversing the order. In the
+other four grids the third click removes the sort, and the sorting scenarios
+measure it; PrimeNG Table only gets the first two clicks. The "Removable Sort"
+example of its documentation gets there with `customSort`, where the page
+sorts the rows instead of the table - that would measure the page, for all
+three clicks.
+
 **The benchmark measures PrimeNG 21**, the last MIT-licensed major version.
 PrimeNG 22 asks for a license key - see [License keys](#license-keys).
 PrimeNG 21 declares Angular 21 as its peer dependency; it is installed next
@@ -493,7 +548,7 @@ The report has these numbers for every run, under each size.
 | Id                       |                                                                                            |
 | ------------------------ | ------------------------------------------------------------------------------------------ |
 | `mount`                  | mount the grid, all rows in memory: time to first rows painted, to settled, memory, DOM    |
-| `sort-string`            | click a string column header - ascending (cold), then descending                           |
+| `sort-string`            | click a string column header 3 times: ascending (cold), descending, back to unsorted       |
 | `sort-number`            | the same, for a number column                                                              |
 | `scroll-jump`            | ten programmatic jumps to far-away scroll positions                                        |
 | `scroll-vertical`        | a wheel gesture down: frame rate, frame outcomes, main-thread work                         |
