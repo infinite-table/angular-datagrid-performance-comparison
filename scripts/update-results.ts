@@ -117,10 +117,20 @@ const sortRows = (size: string): Row[] => [
     label: 'String column, descending',
     id: `${size}/sort-string/descVisibleMs`,
   },
+  {
+    label: 'String column, back to unsorted',
+    id: `${size}/sort-string/unsortVisibleMs`,
+    missing: 'no unsorted state: the clicks go on reversing the order',
+  },
   { label: 'Number column, ascending', id: `${size}/sort-number/ascVisibleMs` },
   {
     label: 'Number column, descending',
     id: `${size}/sort-number/descVisibleMs`,
+  },
+  {
+    label: 'Number column, back to unsorted',
+    id: `${size}/sort-number/unsortVisibleMs`,
+    missing: 'no unsorted state: the clicks go on reversing the order',
   },
 ];
 
@@ -258,8 +268,9 @@ const CHARTS: ChartSpec[] = [
   {
     file: 'sort-1m',
     context: 'Sort, 1M rows',
-    title: 'Sorting 1,000,000 rows: click to sorted rows painted',
-    subtitle: 'ascending is the first, cold sort',
+    title: 'Sorting 1,000,000 rows: click to rows painted',
+    subtitle:
+      'three clicks on a header: ascending (cold), descending, unsorted',
     rows: sortRows('1m'),
     note:
       'The string column is lowercase a-z text, sorted in an `en-US` browser. ' +
@@ -313,13 +324,13 @@ const CHARTS: ChartSpec[] = [
 ];
 
 /**
- * the columns of the history table - `fallbackId` for the runs from before
- * `id` was measured
+ * a column of a history table - `fallbackId` for the runs from before `id`
+ * was measured
  */
-const HISTORY_COLUMNS: { label: string; id: string; fallbackId?: string }[] = [
+type HistoryColumn = { label: string; id: string; fallbackId?: string };
+
+const HISTORY_COLUMNS: HistoryColumn[] = [
   { label: 'Mount 1M', id: '1m/mount/visibleMs' },
-  { label: 'Sort string 1M', id: '1m/sort-string/ascVisibleMs' },
-  { label: 'Sort number 1M', id: '1m/sort-number/ascVisibleMs' },
   // the older runs only measured the JS heap
   {
     label: 'Memory 1M',
@@ -330,6 +341,16 @@ const HISTORY_COLUMNS: { label: string; id: string; fallbackId?: string }[] = [
   { label: 'Horizontal scroll work 1M', id: '1m/scroll-horizontal/taskMs' },
   { label: 'Update sorted 1M', id: '1m/updates-low-sorted/visibleMs' },
   { label: 'Feed lag sorted 1M', id: '1m/updates-high-sorted/lagMs' },
+];
+
+/** the second history table: the three clicks of each sort scenario */
+const SORT_HISTORY_COLUMNS: HistoryColumn[] = [
+  { label: 'String asc', id: '1m/sort-string/ascVisibleMs' },
+  { label: 'String desc', id: '1m/sort-string/descVisibleMs' },
+  { label: 'String unsort', id: '1m/sort-string/unsortVisibleMs' },
+  { label: 'Number asc', id: '1m/sort-number/ascVisibleMs' },
+  { label: 'Number desc', id: '1m/sort-number/descVisibleMs' },
+  { label: 'Number unsort', id: '1m/sort-number/unsortVisibleMs' },
 ];
 
 // ---------------------------------------------------------------------------
@@ -682,6 +703,36 @@ function describeVersions(entry: HistoryEntry) {
   );
 }
 
+/** every run in the history, with a row for each grid */
+function historyTable(history: HistoryEntry[], columns: HistoryColumn[]) {
+  const out = [
+    `| Run | Grid | ${columns.map((c) => c.label).join(' | ')} |`,
+    `|---|---|${columns.map(() => '---:').join('|')}|`,
+  ];
+  for (const entry of history) {
+    const branch = versionBranch(entry);
+    const run =
+      `${entry.date.slice(0, 10)}<br>${machineOf(entry)}<br>` +
+      `[branch](${REPO_URL}/tree/${branch})`;
+    const grids = GRID_NAMES.filter((grid) => entry.versions[grid]);
+    grids.forEach((grid, index) => {
+      const cells = columns.map((column) => {
+        const metric =
+          entry.metrics[column.id] ??
+          (column.fallbackId ? entry.metrics[column.fallbackId] : undefined);
+        const value = metric?.values[grid];
+        return value == null ? '–' : formatNumber(value);
+      });
+      out.push(
+        `| ${index === 0 ? run : ''} | ${GRID_FULL_NAMES[grid]} ${
+          entry.versions[grid]
+        } | ${cells.join(' | ')} |`,
+      );
+    });
+  }
+  return out;
+}
+
 function buildReadmeSection(
   latest: HistoryEntry,
   history: HistoryEntry[],
@@ -814,31 +865,19 @@ function buildReadmeSection(
       `The branch of a run has the code, the lockfile and the full results of that run.`,
   );
   out.push('');
+  out.push(...historyTable(history, HISTORY_COLUMNS));
+
+  out.push('');
+  out.push(`### Sorting 1M rows`);
+  out.push('');
   out.push(
-    `| Run | Grid | ${HISTORY_COLUMNS.map((c) => c.label).join(' | ')} |`,
+    `The same runs: the three clicks on the header of a string column and of a number column - ` +
+      `ascending (the first, cold sort), descending, and back to unsorted - from the click to the rows painted, in ms. ` +
+      `PrimeNG Table has no unsorted state: the clicks on its headers go on reversing the order. ` +
+      `The older runs did not measure the third click.`,
   );
-  out.push(`|---|---|${HISTORY_COLUMNS.map(() => '---:').join('|')}|`);
-  for (const entry of history) {
-    const branch = versionBranch(entry);
-    const run =
-      `${entry.date.slice(0, 10)}<br>${machineOf(entry)}<br>` +
-      `[branch](${REPO_URL}/tree/${branch})`;
-    const grids = GRID_NAMES.filter((grid) => entry.versions[grid]);
-    grids.forEach((grid, index) => {
-      const cells = HISTORY_COLUMNS.map((column) => {
-        const metric =
-          entry.metrics[column.id] ??
-          (column.fallbackId ? entry.metrics[column.fallbackId] : undefined);
-        const value = metric?.values[grid];
-        return value == null ? '–' : formatNumber(value);
-      });
-      out.push(
-        `| ${index === 0 ? run : ''} | ${GRID_FULL_NAMES[grid]} ${
-          entry.versions[grid]
-        } | ${cells.join(' | ')} |`,
-      );
-    });
-  }
+  out.push('');
+  out.push(...historyTable(history, SORT_HISTORY_COLUMNS));
 
   return out.join('\n');
 }
