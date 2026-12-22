@@ -5,66 +5,66 @@
 <text x="20" y="56" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#99a1b3">frames the main thread committed a second, until the last update is painted · fps · higher is better</text>
 <text x="20" y="90" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#c3c2b7">Rows as they are</text>
 <text x="20" y="109.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#c3c2b7">Infinite Table</text>
-<path d="M172,98H194.1a4,4 0 0 1 4,4V108a4,4 0 0 1 -4,4H172Z" fill="#3987e5"/>
-<text x="206" y="109.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">2.72 fps</text>
+<path d="M172,98H194.5a4,4 0 0 1 4,4V108a4,4 0 0 1 -4,4H172Z" fill="#3987e5"/>
+<text x="206" y="109.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">3.03 fps</text>
 <text x="20" y="127.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#c3c2b7">PrimeNG Table</text>
 <path d="M172,116H626a4,4 0 0 1 4,4V126a4,4 0 0 1 -4,4H172Z" fill="#d95926"/>
-<text x="638" y="127.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">47.7 fps</text>
+<text x="638" y="127.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">52.5 fps</text>
 <text x="20" y="145.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#c3c2b7">AG Grid</text>
-<path d="M172,134H264.6a4,4 0 0 1 4,4V144a4,4 0 0 1 -4,4H172Z" fill="#199e70"/>
-<text x="277" y="145.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">10.1 fps</text>
+<path d="M172,134H297.7a4,4 0 0 1 4,4V144a4,4 0 0 1 -4,4H172Z" fill="#199e70"/>
+<text x="310" y="145.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">14.9 fps</text>
 <text x="20" y="163.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#c3c2b7">TanStack Table</text>
-<path d="M172,152H192.1a4,4 0 0 1 4,4V162a4,4 0 0 1 -4,4H172Z" fill="#c98500"/>
-<text x="204" y="163.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">2.51 fps</text>
+<path d="M172,152H196.9a4,4 0 0 1 4,4V162a4,4 0 0 1 -4,4H172Z" fill="#c98500"/>
+<text x="209" y="163.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">3.31 fps</text>
 <text x="20" y="181.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#c3c2b7">NG-ZORRO Table</text>
-<path d="M172,170H578.4a4,4 0 0 1 4,4V180a4,4 0 0 1 -4,4H172Z" fill="#9a63d1"/>
-<text x="590" y="181.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">42.7 fps</text>
+<path d="M172,170H532.8a4,4 0 0 1 4,4V180a4,4 0 0 1 -4,4H172Z" fill="#9a63d1"/>
+<text x="545" y="181.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">41.8 fps</text>
 <line x1="171.5" y1="96" x2="171.5" y2="186" stroke="#484f58" stroke-width="1"/>
 <text x="20" y="214" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#c3c2b7">Sorted by the salary, which the updates change</text>
 <text x="20" y="233.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#c3c2b7">Infinite Table</text>
-<path d="M172,222H184.8a4,4 0 0 1 4,4V232a4,4 0 0 1 -4,4H172Z" fill="#3987e5"/>
-<text x="197" y="233.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">1.75 fps</text>
+<path d="M172,222H182.7a4,4 0 0 1 4,4V232a4,4 0 0 1 -4,4H172Z" fill="#3987e5"/>
+<text x="195" y="233.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">1.68 fps</text>
 <text x="20" y="251.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#c3c2b7">PrimeNG Table</text>
-<path d="M172,240H174.4a4,4 0 0 1 4,4V250a4,4 0 0 1 -4,4H172Z" fill="#d95926"/>
-<text x="186" y="251.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">0.66 fps</text>
+<path d="M172,240H173.1a4,4 0 0 1 4,4V250a4,4 0 0 1 -4,4H172Z" fill="#d95926"/>
+<text x="185" y="251.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">0.59 fps</text>
 <text x="20" y="269.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#c3c2b7">AG Grid</text>
-<path d="M172,258H172a1.6,1.6 0 0 1 1.6,1.6V270.4a1.6,1.6 0 0 1 -1.6,1.6H172Z" fill="#199e70"/>
-<text x="182" y="269.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">0.17 fps</text>
+<path d="M172,258H172a1.4,1.4 0 0 1 1.4,1.4V270.6a1.4,1.4 0 0 1 -1.4,1.4H172Z" fill="#199e70"/>
+<text x="181" y="269.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">0.17 fps</text>
 <text x="20" y="287.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#c3c2b7">TanStack Table</text>
-<path d="M172,276H172a3.1,3.1 0 0 1 3.1,3.1V286.9a3.1,3.1 0 0 1 -3.1,3.1H172Z" fill="#c98500"/>
-<text x="183" y="287.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">0.33 fps</text>
+<path d="M172,276H172a2.6,2.6 0 0 1 2.6,2.6V287.4a2.6,2.6 0 0 1 -2.6,2.6H172Z" fill="#c98500"/>
+<text x="183" y="287.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">0.3 fps</text>
 <text x="20" y="305.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#c3c2b7">NG-ZORRO Table</text>
-<path d="M172,294H176.1a4,4 0 0 1 4,4V304a4,4 0 0 1 -4,4H172Z" fill="#9a63d1"/>
-<text x="188" y="305.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">0.84 fps</text>
+<path d="M172,294H174.5a4,4 0 0 1 4,4V304a4,4 0 0 1 -4,4H172Z" fill="#9a63d1"/>
+<text x="187" y="305.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">0.75 fps</text>
 <line x1="171.5" y1="220" x2="171.5" y2="310" stroke="#484f58" stroke-width="1"/>
 <text x="20" y="338" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#c3c2b7">Filtered on the salary</text>
 <text x="20" y="357.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#c3c2b7">Infinite Table</text>
-<path d="M172,346H198.6a4,4 0 0 1 4,4V356a4,4 0 0 1 -4,4H172Z" fill="#3987e5"/>
-<text x="211" y="357.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">3.19 fps</text>
+<path d="M172,346H200.2a4,4 0 0 1 4,4V356a4,4 0 0 1 -4,4H172Z" fill="#3987e5"/>
+<text x="212" y="357.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">3.69 fps</text>
 <text x="20" y="375.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#c3c2b7">PrimeNG Table</text>
-<path d="M172,364H299.3a4,4 0 0 1 4,4V374a4,4 0 0 1 -4,4H172Z" fill="#d95926"/>
-<text x="311" y="375.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">13.7 fps</text>
+<path d="M172,364H303a4,4 0 0 1 4,4V374a4,4 0 0 1 -4,4H172Z" fill="#d95926"/>
+<text x="315" y="375.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">15.5 fps</text>
 <text x="20" y="393.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#c3c2b7">AG Grid</text>
-<path d="M172,382H206.5a4,4 0 0 1 4,4V392a4,4 0 0 1 -4,4H172Z" fill="#199e70"/>
-<text x="218" y="393.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">4.01 fps</text>
+<path d="M172,382H200.8a4,4 0 0 1 4,4V392a4,4 0 0 1 -4,4H172Z" fill="#199e70"/>
+<text x="213" y="393.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">3.76 fps</text>
 <text x="20" y="411.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#c3c2b7">TanStack Table</text>
-<path d="M172,400H177a4,4 0 0 1 4,4V410a4,4 0 0 1 -4,4H172Z" fill="#c98500"/>
-<text x="189" y="411.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">0.93 fps</text>
+<path d="M172,400H187.4a4,4 0 0 1 4,4V410a4,4 0 0 1 -4,4H172Z" fill="#c98500"/>
+<text x="199" y="411.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">2.22 fps</text>
 <text x="20" y="429.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#c3c2b7">NG-ZORRO Table</text>
-<path d="M172,418H350.9a4,4 0 0 1 4,4V428a4,4 0 0 1 -4,4H172Z" fill="#9a63d1"/>
-<text x="363" y="429.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">19.1 fps</text>
+<path d="M172,418H358.6a4,4 0 0 1 4,4V428a4,4 0 0 1 -4,4H172Z" fill="#9a63d1"/>
+<text x="371" y="429.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">21.8 fps</text>
 <line x1="171.5" y1="344" x2="171.5" y2="434" stroke="#484f58" stroke-width="1"/>
 <text x="20" y="462" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#c3c2b7">Grouped by department, salaries summed</text>
 <text x="20" y="481.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#c3c2b7">Infinite Table</text>
-<path d="M172,470H178.8a4,4 0 0 1 4,4V480a4,4 0 0 1 -4,4H172Z" fill="#3987e5"/>
-<text x="191" y="481.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">1.13 fps</text>
+<path d="M172,470H177a4,4 0 0 1 4,4V480a4,4 0 0 1 -4,4H172Z" fill="#3987e5"/>
+<text x="189" y="481.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">1.03 fps</text>
 <text x="20" y="499.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#c3c2b7">PrimeNG Table</text>
 <text x="180" y="499.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#99a1b3">no grouping and aggregation in this version</text>
 <text x="20" y="517.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#c3c2b7">AG Grid</text>
 <text x="180" y="517.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#99a1b3">no grouping and aggregation in this version</text>
 <text x="20" y="535.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#c3c2b7">TanStack Table</text>
-<path d="M172,524H176.8a4,4 0 0 1 4,4V534a4,4 0 0 1 -4,4H172Z" fill="#c98500"/>
-<text x="189" y="535.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">0.91 fps</text>
+<path d="M172,524H176.6a4,4 0 0 1 4,4V534a4,4 0 0 1 -4,4H172Z" fill="#c98500"/>
+<text x="189" y="535.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#f0efec">0.99 fps</text>
 <text x="20" y="553.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#c3c2b7">NG-ZORRO Table</text>
 <text x="180" y="553.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#99a1b3">no grouping and aggregation in this version</text>
 <line x1="171.5" y1="468" x2="171.5" y2="558" stroke="#484f58" stroke-width="1"/>
