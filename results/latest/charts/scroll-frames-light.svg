@@ -6,18 +6,18 @@
 <text x="20" y="90" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#52514e">1M rows</text>
 <text x="20" y="109.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#52514e">Infinite Table</text>
 <path d="M172,98H626a4,4 0 0 1 4,4V108a4,4 0 0 1 -4,4H172Z" fill="#2a78d6"/>
-<text x="638" y="109.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">66.3%</text>
+<text x="638" y="109.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">61.1%</text>
 <text x="20" y="127.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#52514e">PrimeNG Table</text>
-<path d="M172,116H511.9a4,4 0 0 1 4,4V126a4,4 0 0 1 -4,4H172Z" fill="#eb6834"/>
-<text x="524" y="127.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">49.8%</text>
+<path d="M172,116H613.7a4,4 0 0 1 4,4V126a4,4 0 0 1 -4,4H172Z" fill="#eb6834"/>
+<text x="626" y="127.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">59.5%</text>
 <text x="20" y="145.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#52514e">AG Grid</text>
-<path d="M172,134H510.5a4,4 0 0 1 4,4V144a4,4 0 0 1 -4,4H172Z" fill="#1baf7a"/>
-<text x="522" y="145.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">49.6%</text>
+<path d="M172,134H587.6a4,4 0 0 1 4,4V144a4,4 0 0 1 -4,4H172Z" fill="#1baf7a"/>
+<text x="600" y="145.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">56%</text>
 <text x="20" y="163.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#52514e">TanStack Table</text>
-<path d="M172,152H514.3a4,4 0 0 1 4,4V162a4,4 0 0 1 -4,4H172Z" fill="#eda100"/>
-<text x="526" y="163.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">50.1%</text>
+<path d="M172,152H613.2a4,4 0 0 1 4,4V162a4,4 0 0 1 -4,4H172Z" fill="#eda100"/>
+<text x="625" y="163.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">59.4%</text>
 <text x="20" y="181.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#52514e">NG-ZORRO Table</text>
-<path d="M172,170H574.4a4,4 0 0 1 4,4V180a4,4 0 0 1 -4,4H172Z" fill="#a064d8"/>
-<text x="586" y="181.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">58.8%</text>
+<path d="M172,170H548.8a4,4 0 0 1 4,4V180a4,4 0 0 1 -4,4H172Z" fill="#a064d8"/>
+<text x="561" y="181.5" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b">50.8%</text>
 <line x1="171.5" y1="96" x2="171.5" y2="186" stroke="#c3c2b7" stroke-width="1"/>
 </svg>
