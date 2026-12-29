@@ -10,14 +10,30 @@
  */
 import { BenchRow } from './data';
 
-export type BenchView = 'plain' | 'sorted' | 'filtered' | 'grouped';
+export type BenchView =
+  | 'plain'
+  | 'sorted'
+  | 'filtered'
+  | 'grouped'
+  | 'value-getter';
 
 export const BENCH_VIEWS: BenchView[] = [
   'plain',
   'sorted',
   'filtered',
   'grouped',
+  'value-getter',
 ];
+
+/**
+ * `value-getter`: the `code` column is computed with each grid's valueGetter /
+ * accessorFn instead of reading `row.code` directly. `code` is already
+ * lowercase a-z, so `.toLowerCase()` returns the same string and keeps all
+ * sort and row-consistency checks unchanged.
+ */
+export function benchCodeValueGetter(row: BenchRow): string {
+  return row.code.toLowerCase();
+}
 
 /** `sorted`: by salary, highest first - the column the updates change */
 export const BENCH_SORT_FIELD = 'salary' satisfies keyof BenchRow;

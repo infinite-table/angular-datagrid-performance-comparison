@@ -24,6 +24,9 @@ on:
       infinite_version:
         description: '@infinite-table/infinite-angular version'
         default: latest
+      infinite_ref:
+        description: 'Build @infinite-table/infinite-angular from this infinite-table/infinite-react branch or commit (forces publish=false)'
+        default: ''
       primeng_version:
         description: 'primeng version (latest = the newest 21.x)'
         default: latest
@@ -83,6 +86,7 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           INFINITE: ${{ inputs.infinite_version || github.event.client_payload.infinite_version }}
+          INFINITE_REF: ${{ inputs.infinite_ref }}
           PRIMENG: ${{ inputs.primeng_version || github.event.client_payload.primeng_version }}
           AG_GRID: ${{ inputs.ag_grid_version || github.event.client_payload.ag_grid_version }}
           TANSTACK: ${{ inputs.tanstack_version || github.event.client_payload.tanstack_version }}
@@ -98,13 +102,14 @@ jobs:
     timeout-minutes: 360
     env:
       INFINITE: ${{ needs.check.outputs.infinite }}
+      INFINITE_REF: ${{ inputs.infinite_ref }}
       PRIMENG: ${{ needs.check.outputs.primeng }}
       AG_GRID: ${{ needs.check.outputs.ag_grid }}
       TANSTACK: ${{ needs.check.outputs.tanstack }}
       NG_ZORRO: ${{ needs.check.outputs.ng_zorro }}
       BRANCH: ${{ needs.check.outputs.branch }}
       TITLE: ${{ needs.check.outputs.title }}
-      PUBLISH: ${{ github.event_name != 'workflow_dispatch' || inputs.publish }}
+      PUBLISH: ${{ inputs.infinite_ref == '' && (github.event_name != 'workflow_dispatch' || inputs.publish) }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -112,17 +117,57 @@ jobs:
           node-version: 24
           cache: npm
 
+      - name: Checkout infinite-react (${{ inputs.infinite_ref }})
+        if: inputs.infinite_ref != ''
+        uses: actions/checkout@v5
+        with:
+          repository: infinite-table/infinite-react
+          ref: ${{ inputs.infinite_ref }}
+          path: _infinite-react
+
+      - name: Build @infinite-table/infinite-angular from ${{ inputs.infinite_ref }}
+        if: inputs.infinite_ref != ''
+        timeout-minutes: 15
+        run: |
+          PNPM_VER=$(node -p "require('./_infinite-react/package.json').packageManager.split('@')[1]")
+          npm install -g "pnpm@$PNPM_VER"
+          pnpm --dir _infinite-react install --frozen-lockfile --ignore-scripts
+          pnpm --dir _infinite-react/source install --frozen-lockfile
+          pnpm --dir _infinite-react run build:angular
+          SHA=$(git -C _infinite-react rev-parse --short HEAD)
+          node -e "
+            const fs = require('fs');
+            const p = '_infinite-react/source/dist-angular/package.json';
+            const pkg = JSON.parse(fs.readFileSync(p, 'utf8'));
+            pkg.version = pkg.version.split('-')[0] + '-ref.' + process.argv[1];
+            fs.writeFileSync(p, JSON.stringify(pkg, null, 2) + '\n');
+          " "$SHA"
+          TGZ=$(cd _infinite-react/source/dist-angular && npm pack --silent)
+          mv "_infinite-react/source/dist-angular/$TGZ" ./infinite-local.tgz
+          rm -rf _infinite-react
+
       - name: Install
         timeout-minutes: 15
         run: |
           npm ci
-          npm install --save-exact \
-            "@infinite-table/infinite-angular@$INFINITE" \
-            "primeng@$PRIMENG" \
-            "ag-grid-community@$AG_GRID" \
-            "ag-grid-angular@$AG_GRID" \
-            "@tanstack/angular-table@$TANSTACK" \
-            "ng-zorro-antd@$NG_ZORRO"
+          if [ -n "$INFINITE_REF" ]; then
+            npm install --save-exact \
+              "primeng@$PRIMENG" \
+              "ag-grid-community@$AG_GRID" \
+              "ag-grid-angular@$AG_GRID" \
+              "@tanstack/angular-table@$TANSTACK" \
+              "ng-zorro-antd@$NG_ZORRO"
+            npm install --no-save ./infinite-local.tgz
+            rm -f ./infinite-local.tgz
+          else
+            npm install --save-exact \
+              "@infinite-table/infinite-angular@$INFINITE" \
+              "primeng@$PRIMENG" \
+              "ag-grid-community@$AG_GRID" \
+              "ag-grid-angular@$AG_GRID" \
+              "@tanstack/angular-table@$TANSTACK" \
+              "ng-zorro-antd@$NG_ZORRO"
+          fi
           npx playwright install chromium
 
       # Chromium's apt packages. The runner image already has its libraries

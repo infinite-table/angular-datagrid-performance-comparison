@@ -504,11 +504,18 @@ const SORT_CLICKS = [
   { name: 'unsort', dir: 0 },
 ] as const;
 
-function sortScenario(field: 'code' | 'salary', kind: string): Scenario {
+function sortScenario(
+  field: 'code' | 'salary',
+  kind: string,
+  options?: { view?: BenchView; grids?: GridName[]; note?: string },
+): Scenario {
   return {
     id: `sort-${kind}`,
+    view: options?.view,
+    grids: options?.grids,
     description:
-      `Click the "${field}" column header (${kind} column, unique-ish values) three times - the first click sorts ascending (cold), the second one descending, and the third one removes the sort. ` +
+      (options?.note ??
+        `Click the "${field}" column header (${kind} column, unique-ish values) three times - the first click sorts ascending (cold), the second one descending, and the third one removes the sort. `) +
       'Measured from pointerdown to the end of the first frame committed with all visible rows sorted - or, for the third click, back in the order of the data (and each row consistent: its cells belong to the same data row).' +
       ' PrimeNG Table has no unsorted state: its headers go on reversing the order, so it only gets the first two clicks.',
     metrics: [
@@ -1126,6 +1133,11 @@ const SCENARIOS: Scenario[] = [
   mountScenario,
   sortScenario('code', 'string'),
   sortScenario('salary', 'number'),
+  sortScenario('code', 'value-getter', {
+    view: 'value-getter',
+    grids: ['infinite', 'ag-grid', 'tanstack'],
+    note: 'Click the "code" column header (string column computed with each grid\x27s valueGetter / accessorFn, unique-ish values) three times - the first click sorts ascending (cold), the second one descending, and the third one removes the sort. ',
+  }),
   jumpScenario,
   smoothnessScenario('vertical'),
   smoothnessScenario('horizontal'),

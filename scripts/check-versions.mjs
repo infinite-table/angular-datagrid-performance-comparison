@@ -95,10 +95,10 @@ function hasOpenFailureIssue(title) {
   return titles.split('\n').includes(title);
 }
 
-const infinite = await resolve(
-  '@infinite-table/infinite-angular',
-  process.env.INFINITE,
-);
+const infiniteRef = (process.env.INFINITE_REF || '').trim();
+const infinite = infiniteRef
+  ? infiniteRef
+  : await resolve('@infinite-table/infinite-angular', process.env.INFINITE);
 // PrimeNG 22 asks for a license key, so the benchmark stays on the newest
 // 21.x, the last MIT-licensed major version
 const PRIMENG_TAG = 'v21-stable';
@@ -136,9 +136,9 @@ if (!(await published('ag-grid-community', agGrid))) {
 
 // only the newest versions go to results/latest on master; older ones get
 // their branch and their rows in the history table
-const newest = names.every(
-  (name) => compare(versions[name], current[name]) >= 0,
-);
+const newest =
+  !infiniteRef &&
+  names.every((name) => compare(versions[name], current[name]) >= 0);
 
 console.log(
   `installed: ${describe(current)}\n` +
