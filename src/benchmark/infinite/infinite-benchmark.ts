@@ -36,6 +36,7 @@ import {
   BENCH_GROUP_FIELD,
   BENCH_SORT_DIR,
   BENCH_SORT_FIELD,
+  benchCodeValueGetter,
 } from '../updates';
 
 // Set here, so the pages of the other grids don't load Infinite Table.
@@ -55,6 +56,21 @@ const columns: InfiniteTablePropColumns<BenchRow> = Object.fromEntries(
     },
   ]),
 );
+
+const valueGetterColumns: InfiniteTablePropColumns<BenchRow> =
+  Object.fromEntries(
+    BENCH_COLUMNS.map((c) => [
+      c.field,
+      {
+        field: c.field,
+        header: c.header,
+        type: c.type === 'number' ? 'number' : 'string',
+        ...(c.field === 'code'
+          ? { valueGetter: ({ data }) => benchCodeValueGetter(data) }
+          : null),
+      },
+    ]),
+  );
 
 const CELL = '.InfiniteColumnCell:not(.InfiniteDetachedCell)';
 
@@ -172,7 +188,9 @@ const collapsedGroups = new GroupRowsState({
           "
         >
           <infinite-table
-            [columns]="columns"
+            [columns]="
+              ctx.view === 'value-getter' ? valueGetterColumns : columns
+            "
             [rowHeight]="rowHeight"
             [columnHeaderHeight]="headerHeight"
             [columnDefaultWidth]="columnWidth"
@@ -190,6 +208,7 @@ export class InfiniteBenchmark {
   protected readonly title = `Infinite Table ${adapter.version}`;
   protected readonly adapter = adapter;
   protected readonly columns = columns;
+  protected readonly valueGetterColumns = valueGetterColumns;
   protected readonly rowHeight = BENCH_ROW_HEIGHT;
   protected readonly headerHeight = BENCH_HEADER_HEIGHT;
   protected readonly columnWidth = BENCH_COLUMN_WIDTH;

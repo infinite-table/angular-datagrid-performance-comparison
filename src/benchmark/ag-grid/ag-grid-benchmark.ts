@@ -28,6 +28,7 @@ import {
   BENCH_FILTER_MIN,
   BENCH_SORT_DIR,
   BENCH_SORT_FIELD,
+  benchCodeValueGetter,
 } from '../updates';
 import type { BenchView } from '../updates';
 
@@ -45,6 +46,19 @@ const columnDefs: ColDef<BenchRow>[] = BENCH_COLUMNS.map((c) => ({
 // have no filter by default)
 const filteredColumnDefs: ColDef<BenchRow>[] = columnDefs.map((c) =>
   c.field === BENCH_FILTER_FIELD ? { ...c, filter: 'agNumberColumnFilter' } : c,
+);
+
+const valueGetterColumnDefs: ColDef<BenchRow>[] = columnDefs.map((c) =>
+  c.field === 'code'
+    ? {
+        colId: 'code',
+        headerName: c.headerName,
+        cellDataType: c.cellDataType,
+        width: c.width,
+        sortable: true,
+        valueGetter: ({ data }) => (data ? benchCodeValueGetter(data) : ''),
+      }
+    : c,
 );
 
 // the views of the live-update scenarios - see updates.ts. AG Grid
@@ -155,7 +169,11 @@ const adapter: BenchAdapter = {
           (gridReady)="onGridReady(ctx, $event)"
           [rowData]="ctx.data"
           [columnDefs]="
-            ctx.view === 'filtered' ? filteredColumnDefs : columnDefs
+            ctx.view === 'filtered'
+              ? filteredColumnDefs
+              : ctx.view === 'value-getter'
+              ? valueGetterColumnDefs
+              : columnDefs
           "
           [getRowId]="getRowId"
           [rowHeight]="rowHeight"
@@ -174,6 +192,7 @@ export class AgGridBenchmark {
   protected readonly theme = themeQuartz;
   protected readonly columnDefs = columnDefs;
   protected readonly filteredColumnDefs = filteredColumnDefs;
+  protected readonly valueGetterColumnDefs = valueGetterColumnDefs;
   protected readonly getRowId = getRowId;
   protected readonly rowHeight = BENCH_ROW_HEIGHT;
   protected readonly headerHeight = BENCH_HEADER_HEIGHT;

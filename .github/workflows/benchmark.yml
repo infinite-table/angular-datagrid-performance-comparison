@@ -5,7 +5,10 @@
 #    grids, and measures it
 #  - `repository_dispatch` (type `new-version`) does the same right away -
 #    for a release pipeline that doesn't want to wait for the schedule
-#  - by hand (Actions > Benchmark > Run workflow), for any versions
+#  - `repository_dispatch` (type `benchmark-ref`) or `workflow_dispatch` with
+#    `infinite_ref` (and optional `baseline_ref` for same-runner A/B) measures
+#    an unreleased Infinite Table ref without publishing to master
+#  - by hand (Actions > Benchmark > Run workflow), for any versions or refs
 #
 # The newest versions go to master: package.json, results/latest, the charts
 # and the summary in the README. Every measured set of versions also gets a
@@ -18,12 +21,18 @@ on:
   schedule:
     - cron: '23 */6 * * *'
   repository_dispatch:
-    types: [new-version]
+    types: [new-version, benchmark-ref]
   workflow_dispatch:
     inputs:
       infinite_version:
         description: '@infinite-table/infinite-angular version'
         default: latest
+      infinite_ref:
+        description: 'Build @infinite-table/infinite-angular from this infinite-table/infinite-react branch, tag, or commit (or npm:<version>; forces publish=false)'
+        default: ''
+      baseline_ref:
+        description: 'Optional baseline infinite-react ref (or npm:<version>) to run back-to-back on the same runner against infinite_ref (defaults grids=infinite, forces publish=false)'
+        default: ''
       primeng_version:
         description: 'primeng version (latest = the newest 21.x)'
         default: latest
@@ -49,14 +58,18 @@ on:
       runs:
         description: 'BENCH_RUNS - empty = 5'
         default: ''
+      grids:
+        description: 'BENCH_GRIDS - empty = all (or infinite when baseline_ref is set; forces publish=false)'
+        default: ''
 
 permissions:
   contents: write
   issues: write
 
-# one benchmark at a time - two would also push over each other
+# Publishing runs serialize so two never push over each other; non-publishing
+# ref / A-B runs use their own group so they don't block scheduled runs.
 concurrency:
-  group: benchmark
+  group: ${{ (inputs.infinite_ref != '' || inputs.baseline_ref != '' || inputs.grids != '' || github.event.client_payload.infinite_ref != '' || github.event.client_payload.baseline_ref != '' || github.event.client_payload.grids != '' || github.event.action == 'benchmark-ref') && format('benchmark-ref-{0}', github.run_id) || 'benchmark' }}
   cancel-in-progress: false
 
 jobs:
@@ -66,10 +79,17 @@ jobs:
     outputs:
       run: ${{ steps.versions.outputs.run }}
       infinite: ${{ steps.versions.outputs.infinite }}
+      infinite_ref: ${{ steps.versions.outputs.infinite_ref }}
+      baseline_ref: ${{ steps.versions.outputs.baseline_ref }}
       primeng: ${{ steps.versions.outputs.primeng }}
       ag_grid: ${{ steps.versions.outputs.ag_grid }}
       tanstack: ${{ steps.versions.outputs.tanstack }}
       ng_zorro: ${{ steps.versions.outputs.ng_zorro }}
+      grids: ${{ steps.versions.outputs.grids }}
+      sizes: ${{ steps.versions.outputs.sizes }}
+      scenarios: ${{ steps.versions.outputs.scenarios }}
+      runs: ${{ steps.versions.outputs.runs }}
+      publish: ${{ steps.versions.outputs.publish }}
       newest: ${{ steps.versions.outputs.newest }}
       branch: ${{ steps.versions.outputs.branch }}
       title: ${{ steps.versions.outputs.title }}
@@ -82,11 +102,20 @@ jobs:
         run: node scripts/check-versions.mjs
         env:
           EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTION: ${{ github.event.action }}
           INFINITE: ${{ inputs.infinite_version || github.event.client_payload.infinite_version }}
+          INFINITE_REF: ${{ inputs.infinite_ref || github.event.client_payload.infinite_ref }}
+          INFINITE_BASELINE_REF: ${{ inputs.baseline_ref || github.event.client_payload.baseline_ref }}
           PRIMENG: ${{ inputs.primeng_version || github.event.client_payload.primeng_version }}
           AG_GRID: ${{ inputs.ag_grid_version || github.event.client_payload.ag_grid_version }}
           TANSTACK: ${{ inputs.tanstack_version || github.event.client_payload.tanstack_version }}
           NG_ZORRO: ${{ inputs.ng_zorro_version || github.event.client_payload.ng_zorro_version }}
+          BENCH_GRIDS: ${{ inputs.grids || github.event.client_payload.grids }}
+          BENCH_SIZES: ${{ inputs.sizes || github.event.client_payload.sizes }}
+          BENCH_SCENARIOS: ${{ inputs.scenarios || github.event.client_payload.scenarios }}
+          BENCH_RUNS: ${{ inputs.runs || github.event.client_payload.runs }}
+          WORKFLOW_PUBLISH: ${{ inputs.publish }}
+          DISPATCH_PUBLISH: ${{ github.event.client_payload.publish }}
           GH_TOKEN: ${{ github.token }}
 
   benchmark:
@@ -98,13 +127,15 @@ jobs:
     timeout-minutes: 360
     env:
       INFINITE: ${{ needs.check.outputs.infinite }}
+      INFINITE_REF: ${{ needs.check.outputs.infinite_ref }}
+      BASELINE_REF: ${{ needs.check.outputs.baseline_ref }}
       PRIMENG: ${{ needs.check.outputs.primeng }}
       AG_GRID: ${{ needs.check.outputs.ag_grid }}
       TANSTACK: ${{ needs.check.outputs.tanstack }}
       NG_ZORRO: ${{ needs.check.outputs.ng_zorro }}
       BRANCH: ${{ needs.check.outputs.branch }}
       TITLE: ${{ needs.check.outputs.title }}
-      PUBLISH: ${{ github.event_name != 'workflow_dispatch' || inputs.publish }}
+      PUBLISH: ${{ needs.check.outputs.publish }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -112,17 +143,52 @@ jobs:
           node-version: 24
           cache: npm
 
+      - name: Checkout infinite-react (${{ needs.check.outputs.infinite_ref }})
+        if: needs.check.outputs.infinite_ref != '' && !startsWith(needs.check.outputs.infinite_ref, 'npm:')
+        uses: actions/checkout@v5
+        with:
+          repository: infinite-table/infinite-react
+          ref: ${{ needs.check.outputs.infinite_ref }}
+          path: _infinite-react
+
+      - name: Checkout baseline infinite-react (${{ needs.check.outputs.baseline_ref }})
+        if: needs.check.outputs.baseline_ref != '' && !startsWith(needs.check.outputs.baseline_ref, 'npm:')
+        uses: actions/checkout@v5
+        with:
+          repository: infinite-table/infinite-react
+          ref: ${{ needs.check.outputs.baseline_ref }}
+          path: _infinite-baseline
+
+      - name: Stage infinite-react checkouts outside workspace
+        if: needs.check.outputs.infinite_ref != '' || needs.check.outputs.baseline_ref != ''
+        run: |
+          if [ -d _infinite-react ]; then
+            mv _infinite-react "$RUNNER_TEMP/_infinite-react"
+          fi
+          if [ -d _infinite-baseline ]; then
+            mv _infinite-baseline "$RUNNER_TEMP/_infinite-baseline"
+          fi
+
       - name: Install
         timeout-minutes: 15
         run: |
           npm ci
-          npm install --save-exact \
-            "@infinite-table/infinite-angular@$INFINITE" \
-            "primeng@$PRIMENG" \
-            "ag-grid-community@$AG_GRID" \
-            "ag-grid-angular@$AG_GRID" \
-            "@tanstack/angular-table@$TANSTACK" \
-            "ng-zorro-antd@$NG_ZORRO"
+          if [ -n "$INFINITE_REF" ]; then
+            npm install --save-exact \
+              "primeng@$PRIMENG" \
+              "ag-grid-community@$AG_GRID" \
+              "ag-grid-angular@$AG_GRID" \
+              "@tanstack/angular-table@$TANSTACK" \
+              "ng-zorro-antd@$NG_ZORRO"
+          else
+            npm install --save-exact \
+              "@infinite-table/infinite-angular@$INFINITE" \
+              "primeng@$PRIMENG" \
+              "ag-grid-community@$AG_GRID" \
+              "ag-grid-angular@$AG_GRID" \
+              "@tanstack/angular-table@$TANSTACK" \
+              "ng-zorro-antd@$NG_ZORRO"
+          fi
           npx playwright install chromium
 
       # Chromium's apt packages. The runner image already has its libraries
@@ -138,18 +204,78 @@ jobs:
       - name: Allow the Chromium sandbox
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
 
+      - name: Install baseline Infinite Table (${{ needs.check.outputs.baseline_ref }})
+        if: needs.check.outputs.baseline_ref != ''
+        timeout-minutes: 15
+        run: |
+          if [ -d "$RUNNER_TEMP/_infinite-baseline" ]; then
+            INFINITE_LOCAL_DIR="$RUNNER_TEMP/_infinite-baseline" node scripts/use-infinite-ref.mjs
+            rm -rf "$RUNNER_TEMP/_infinite-baseline"
+          else
+            INFINITE_REF="$BASELINE_REF" node scripts/use-infinite-ref.mjs
+          fi
+
+      - name: Run baseline benchmark (${{ needs.check.outputs.baseline_ref }})
+        if: needs.check.outputs.baseline_ref != ''
+        run: npm run benchmark
+        env:
+          BENCH_HEADLESS: 1
+          BENCH_RUN_ID: ci-baseline
+          BENCH_GRIDS: ${{ needs.check.outputs.grids }}
+          BENCH_SIZES: ${{ needs.check.outputs.sizes }}
+          BENCH_SCENARIOS: ${{ needs.check.outputs.scenarios }}
+          BENCH_RUNS: ${{ needs.check.outputs.runs }}
+
+      - name: Install candidate Infinite Table
+        if: needs.check.outputs.infinite_ref != '' || needs.check.outputs.baseline_ref != ''
+        timeout-minutes: 15
+        run: |
+          if [ -d "$RUNNER_TEMP/_infinite-react" ]; then
+            INFINITE_LOCAL_DIR="$RUNNER_TEMP/_infinite-react" node scripts/use-infinite-ref.mjs
+            rm -rf "$RUNNER_TEMP/_infinite-react"
+          elif [ -n "$INFINITE_REF" ]; then
+            INFINITE_REF="$INFINITE_REF" node scripts/use-infinite-ref.mjs
+          else
+            INFINITE_REF="npm:$INFINITE" node scripts/use-infinite-ref.mjs
+          fi
+
       - name: Run the benchmark
         run: npm run benchmark
         env:
           BENCH_HEADLESS: 1
           BENCH_RUN_ID: ci
-          BENCH_SIZES: ${{ inputs.sizes }}
-          BENCH_SCENARIOS: ${{ inputs.scenarios }}
-          BENCH_RUNS: ${{ inputs.runs }}
+          BENCH_GRIDS: ${{ needs.check.outputs.grids }}
+          BENCH_SIZES: ${{ needs.check.outputs.sizes }}
+          BENCH_SCENARIOS: ${{ needs.check.outputs.scenarios }}
+          BENCH_RUNS: ${{ needs.check.outputs.runs }}
+
+      - name: Compare against baseline
+        if: needs.check.outputs.infinite_ref != '' || needs.check.outputs.baseline_ref != ''
+        run: |
+          if [ -f benchmark-results/ci-baseline/results.json ]; then
+            mkdir -p benchmark-results/ci/baseline
+            cp benchmark-results/ci-baseline/results.json benchmark-results/ci/baseline/results.json
+            if [ -f benchmark-results/ci-baseline/report.md ]; then
+              cp benchmark-results/ci-baseline/report.md benchmark-results/ci/baseline/report.md
+            fi
+            node scripts/compare-results.mjs \
+              benchmark-results/ci/results.json \
+              benchmark-results/ci-baseline/results.json \
+              --out benchmark-results/ci/comparison.md --quiet
+          elif [ -f results/latest/results.json ]; then
+            node scripts/compare-results.mjs \
+              benchmark-results/ci/results.json \
+              results/latest/results.json \
+              --out benchmark-results/ci/comparison.md --quiet
+          fi
 
       - name: Add the report to the run summary
         if: always()
         run: |
+          if [ -f benchmark-results/ci/comparison.md ]; then
+            cat benchmark-results/ci/comparison.md >> "$GITHUB_STEP_SUMMARY"
+            printf '\n---\n\n' >> "$GITHUB_STEP_SUMMARY"
+          fi
           if [ -f benchmark-results/ci/report.md ]; then
             cat benchmark-results/ci/report.md >> "$GITHUB_STEP_SUMMARY"
           fi
@@ -194,7 +320,7 @@ jobs:
       # a scheduled run does not try the same versions again while this issue
       # is open
       - name: Open an issue when the benchmark fails
-        if: failure() && github.event_name != 'workflow_dispatch'
+        if: failure() && github.event_name != 'workflow_dispatch' && env.PUBLISH == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

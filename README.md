@@ -403,7 +403,45 @@ the `overrides` in `package.json` let npm install it next to Angular 22 (see
 [PrimeNG Table](#primeng-table-the-virtual-scroller-mode)).
 
 To measure only some of the grids, name them: `BENCH_GRIDS=infinite,tanstack`
-(`infinite`, `primeng`, `ag-grid`, `tanstack`, `ng-zorro`).
+(`infinite`, `primeng`, `ag-grid`, `tanstack`, `ng-zorro`) - or
+`BENCH_GRIDS=infinite` when comparing two Infinite Table builds back-to-back.
+
+### Benchmark an unreleased Infinite Table ref
+
+Never hardcode a branch or commit in `package.json` - pass the ref through an
+env var locally or a workflow input in CI:
+
+```sh
+# build and install from any infinite-table/infinite-react branch, tag, or commit
+INFINITE_REF=perf/my-branch npm run use:infinite-ref
+BENCH_HEADLESS=1 BENCH_RUN_ID=my-branch npm run benchmark
+
+# or pack from an already-checked-out local worktree (leaves the worktree clean)
+INFINITE_LOCAL_DIR=../infinite-react npm run use:infinite-ref
+
+# compare against results/latest/results.json (or any other baseline results.json)
+npm run compare -- benchmark-results/my-branch/results.json results/latest/results.json
+```
+
+In GitHub Actions, run the workflow against any ref without touching `master`
+(`publish` is forced off whenever `infinite_ref`, `baseline_ref`, or `grids` is
+set, and ref runs use their own concurrency group):
+
+```sh
+# full grid comparison + automatic diff vs results/latest in the run summary
+gh workflow run benchmark.yml -f infinite_ref=perf/my-branch
+
+# same-runner A/B (zero CPU-model noise; defaults BENCH_GRIDS=infinite)
+gh workflow run benchmark.yml \
+  -f infinite_ref=perf/my-branch \
+  -f baseline_ref=master \
+  -f scenarios=sort-string,sort-value-getter
+```
+
+`baseline_ref` also accepts `npm:<version>` (e.g. `npm:12.2.0` or `npm:latest`).
+External pipelines can trigger the same flow via `repository_dispatch` with
+event type `benchmark-ref` and `client_payload` fields (`infinite_ref`,
+`baseline_ref`, `scenarios`, `sizes`, `runs`, `grids`).
 
 ## How the results above are kept up to date
 
@@ -622,6 +660,7 @@ The report has these numbers for every run, under each size.
 | `mount`                  | mount the grid, all rows in memory: time to first rows painted, to settled, memory, DOM    |
 | `sort-string`            | click a string column header 3 times: ascending (cold), descending, back to unsorted       |
 | `sort-number`            | the same, for a number column                                                              |
+| `sort-value-getter`      | the same, for a string column computed via `valueGetter` / `accessorFn` (Infinite, AG Grid, TanStack) |
 | `scroll-jump`            | ten programmatic jumps to far-away scroll positions                                        |
 | `scroll-vertical`        | a wheel gesture down: frame rate, frame outcomes, main-thread work                         |
 | `scroll-horizontal`      | wheel sweeps across all the columns                                                        |
@@ -851,7 +890,7 @@ the screencast in particular adds overhead.
 | ------------------------------------------------------ | ---------------- | -------------------------------------------------------------------------------------------------- |
 | `BENCH_SIZES`                                          | `1m`             | dataset sizes to run - `300k,1m` adds 300k                                                         |
 | `BENCH_SCENARIOS`                                      | all              | comma separated scenario ids, e.g. `mount,scroll-jump`                                             |
-| `BENCH_GRIDS`                                          | all              | comma separated grids, at least two of `infinite`, `primeng`, `ag-grid`, `tanstack`, `ng-zorro`    |
+| `BENCH_GRIDS`                                          | all              | comma separated grids, at least one of `infinite`, `primeng`, `ag-grid`, `tanstack`, `ng-zorro`    |
 | `BENCH_RUNS` / `BENCH_WARMUP`                          | `5` / `1`        | measured / discarded runs per grid per scenario                                                    |
 | `BENCH_CPU_THROTTLE`                                   | `1`              | CDP CPU throttling rate during measurements - `4` is closer to a mid-range laptop                  |
 | `BENCH_HEADLESS`                                       | off              | `1` = Chromium's new headless mode (headed by default - closest to real vsync and GPU)             |
@@ -867,6 +906,9 @@ the screencast in particular adds overhead.
 | `BENCH_RUN_ID`                                         | ISO date         | results folder name                                                                                |
 | `BENCH_PORT` / `BENCH_BASE_URL`                        | `5580` / -       | port of the server the config starts, or an already running server to use instead                  |
 | `INFINITE_LICENSE_KEY`                                 | -                | at build time: the Infinite Table license key (also read from `.env.local`) - see [License keys](#license-keys) |
+| `INFINITE_REF` / `INFINITE_LOCAL_DIR`                  | -                | for `use:infinite-ref`: git ref (or `npm:<ver>`) in `INFINITE_REPO`, or a local checkout           |
+| `INFINITE_REPO` / `INFINITE_SKIP_BUILD`                | upstream / off   | git clone URL override, or `1` to pack an existing build in `INFINITE_LOCAL_DIR`                   |
+| `BENCH_COMPARE_CANDIDATE` / `BENCH_COMPARE_BASELINE`   | `ci` / `latest`  | paths for `npm run compare` (also accepted as positional args)                                     |
 
 ## Files
 
@@ -887,6 +929,8 @@ the screencast in particular adds overhead.
 | `scripts/serve.mjs`                                      | serves the production build                                                         |
 | `.github/workflows/benchmark.yml`                        | runs the benchmark for new versions and publishes the results                       |
 | `scripts/check-versions.mjs`                             | which versions to measure, and whether there is anything to do                      |
+| `scripts/use-infinite-ref.mjs`                           | builds & installs `@infinite-table/infinite-angular` from `INFINITE_REF` / local dir |
+| `scripts/compare-results.mjs`                            | diffs two `results.json` files (raw deltas, 95% CIs, and normalized competitor ratios) |
 | `scripts/update-results.ts`                              | a run -> `results/`, the charts and the results part of this README                 |
 
 `data.ts`, `updates.ts`, `harness.ts`, `benchUtils.ts`, the spec and the

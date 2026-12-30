@@ -13,6 +13,8 @@
     "benchmark:build": "node scripts/write-env.mjs && ng build --configuration production",
     "benchmark:run": "playwright test",
     "benchmark:serve": "node scripts/serve.mjs",
+    "use:infinite-ref": "node scripts/use-infinite-ref.mjs",
+    "compare": "node scripts/compare-results.mjs",
     "results": "node --no-warnings scripts/update-results.ts",
     "typecheck": "node scripts/write-env.mjs && ngc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json"
   },
