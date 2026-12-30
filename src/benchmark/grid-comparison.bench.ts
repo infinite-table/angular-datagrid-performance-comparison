@@ -127,9 +127,9 @@ const GRIDS: GridName[] = process.env.BENCH_GRIDS
         .includes(grid),
     )
   : GRID_NAMES;
-if (GRIDS.length < 2) {
+if (GRIDS.length < 1) {
   throw new Error(
-    `BENCH_GRIDS needs at least two of ${GRID_NAMES.join(', ')} - got "${
+    `BENCH_GRIDS needs at least one of ${GRID_NAMES.join(', ')} - got "${
       process.env.BENCH_GRIDS
     }"`,
   );
@@ -1412,9 +1412,10 @@ for (const size of SIZES) {
         const grids = scenario.grids
           ? GRIDS.filter((grid) => scenario.grids!.includes(grid))
           : GRIDS;
+        const minGrids = Math.min(2, GRIDS.length);
         test.skip(
-          grids.length < 2,
-          `needs two of ${(scenario.grids ?? GRIDS).join(', ')}`,
+          grids.length < minGrids,
+          `needs ${minGrids === 1 ? 'one' : 'two'} of ${(scenario.grids ?? GRIDS).join(', ')}`,
         );
         test.setTimeout((WARMUP + RUNS) * grids.length * 120_000);
         if (!environment || !scrollInfo[size]) {
